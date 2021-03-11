@@ -1,3 +1,5 @@
+This document contains descriptions and examples. The [API documentation](https://github.com/VilmaNilsson/VIP2021-game/wiki/API) contains all function and object definitions.
+
 ## Working with HTTP
 
 The HTTP routing is done via [Express](https://expressjs.com). All routes are placed within the folder `routes/`.
