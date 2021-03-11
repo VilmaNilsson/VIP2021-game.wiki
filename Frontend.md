@@ -226,6 +226,10 @@ function DemoBox(el) {
 export default DemoBox;
 ```
 
+#### Working with the application state
+
+TBD
+
 ### Styles
 
 Whenever you're working on a View or a Component it's recommended to create a smaller CSS file for that View or Component. These would then have to be imported within `src/styles/index.css`.
