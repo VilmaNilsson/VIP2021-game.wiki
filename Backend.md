@@ -69,3 +69,10 @@ module.exports = {
   ...player
 };
 ```
+
+### Event Handler
+
+All *Event Handlers* receive 2 arguments called `context` and `payload`:
+
+1. The `context` argument is an object containing functions for operating on the state of our application, such as modifying the player state, creating a new game, etc. This object also has functions for sending or broadcasting messages to the connected clients.
+2. The `payload` is the data sent from the client-side, such as a username for loggin in or playing a spell in an active game.
