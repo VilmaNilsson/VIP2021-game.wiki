@@ -41,3 +41,31 @@ module.exports = {
 All routes will be included within `routes/index.js`, so this is a very brief example.
 
 ## Working with WebSockets
+
+All communication through the WebSocket server is handled via *Events* and *Event Handlers*. An *Event* is a simple string in the format of `"player:connect"`, `"game:create"`, etc. An *Event Handler* is a function that receives data (from the client-side) and then sends some data to either one or more connected clients.
+
+These *Events* and *Event Handlers* are all placed inside the folder `events/`. Adding a new handler is done by creating a new file within this directory and then importing it inside `events/index.js`. Lets say we want to add a handler for events related to a player. We would then start by creating `events/player.js`:
+
+``` js
+// Event Handler
+function playerLogin() {
+  // Do something
+}
+
+// When exporting this module we'll assign each Event an Event Handler
+module.exports = {
+  // Event + Event Handler
+  'player:login': playerLogin
+};
+```
+
+Then we would import this within `events/index.js`:
+
+``` js
+const player = require('./player');
+
+// It's important that we use the spread operator here
+module.exports = {
+  ...player
+};
+```
