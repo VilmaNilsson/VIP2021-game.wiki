@@ -40,6 +40,16 @@ export default {
 };
 ```
 
+All Views needs to be imported within `src/views/index.js`:
+
+``` js
+import homePage from './homepage.js';
+
+export default {
+  homePage,
+};
+```
+
 #### Listening to WebSocket Events
 
 All HTML elements uses the function `subscribe` in order to listen to events sent from our WebSocket server. This function takes two arguments: the event name and the actual event (with its data).
@@ -111,6 +121,110 @@ export default {
 ```
 
 ### Components
+
+Components share many similarities with Views but with a couple of exceptions. Components are also functions but they **must** receive an HTML element as the only argument. What you do with this element (listen to events, send data to our WebSocket server, etc.) is up to you. This function should also return the (modified) element.
+
+Since Components are parts of a View the example below will contain both.
+
+**Component**
+
+``` js
+// NOTE: Component functions should take 1 argument (HTML element)
+function DemoBox(el) {
+
+  el.innerHTML = `
+    <p>This will be filled with data from our server</p>
+    <button id="send-hello">Click me!</button>
+  `;
+
+  const button = el.querySelector('#send-hello');
+
+  // When someone presses our button we'll send a message to our server
+  button.addEventListener('click', () => {
+    const payload = { message: 'Hi everybody!' };
+    // NOTE: this sends a message to our WebSocket server
+    button.send('game:hello', payload);
+  });
+
+  const p = el.querySelector('p');
+
+  // We'll listen to the same event that our button sends
+  p.subscribe('game:hello', (event) => {
+    const payload = event.detail;
+    // And update our <p> with that message
+    p.innerHTML = `Received a message: ${payload.message}`;
+  });   
+
+  return el;
+}
+
+// Components are directly exported (don't forget "default")
+export default DemoBox;
+```
+
+All Components needs to be imported into `src/components/index.js`:
+
+``` js
+import DemoBox from './demobox';
+
+export {
+  DemoBox,
+};
+```
+
+**View** (that uses `DemoBox`)
+
+``` js
+// Lets import our DemoBox Component
+import { DemoBox } from '../components';
+
+function GamePage() {
+  const el = document.createElement('div');
+  el.id = 'game-page';
+
+  el.innerHTML = `
+    <h1>Welcome to the Game Page!</h1>
+    <div id="demo-box"></div>
+  `;
+  
+  // We send the <div id="demo-box"> to our Component,
+  // this makes our Component reusable across multiple Views.
+  DemoBox(el.querySelector('#demo-box'));
+
+  return el;
+}
+
+// Export our View
+export default {
+  path: '/game',
+  view: GamePage,
+};
+```
+
+#### Navigation
+
+All HTML elements has the function `navigate` in order to navigate the user from one View to another. This function takes one argument: the path (eg. '/game', '/home', etc.). This function can be used within a View or Component.
+
+``` js
+function DemoBox(el) {
+
+  el.innerHTML = `
+    <button id="to-home">Lets go Home!</button>
+  `;
+
+  const button = el.querySelector('#to-home');
+
+  // When someone presses our button we'll send a message to our server
+  button.addEventListener('click', () => {
+    // NOTE: this navigates the user to the View connected to the path "/home"
+    button.navigate('/home');
+  });
+
+  return el;
+}
+
+export default DemoBox;
+```
 
 ### Styles
 
