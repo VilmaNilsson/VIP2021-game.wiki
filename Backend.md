@@ -107,9 +107,9 @@ The *Context* object (the first argument to all Event Handlers) contains a bunch
 ``` js
 // Event Handler
 function eventHandlerName(context, payload) {
-
-  // Sending messages
-  // ================
+ 
+  // The currently connected WebSocket ID
+  const myID = context.id;
 
   // Sends a message to the connected client
   context.send('event:name', { data });
@@ -125,6 +125,7 @@ function eventHandlerName(context, payload) {
   // Broadcasts a message to an array of client IDs
   const ids = ['jack-1234-id', 'jane-f89dz-id'];
   context.broadcastTo(ids, 'event:name', { data });
+
 }
 
 // Event + Event Handlers
@@ -134,3 +135,38 @@ module.exports = {
 ```
 
 #### Operating on the application state
+
+``` js
+// Event Handler
+function eventHandlerName(context, payload) {
+
+  // Gets the current player state of the connected client
+  const me = context.getPlayerState();
+
+  // Gets the player state of a client by ID
+  const someone = context.getPlayerState('jack-1234-id');
+
+  // Updates the current player state of the connected client
+  context.updatePlayerState({ username: 'JaneDoe' });
+
+  // Updates the player state of a client by ID (needs to contain the key `id`)
+  context.updatePlayerState({ id: 'jack-1234-id', username: 'Jackie' });
+
+  // Gets the current game state if the current player is connected to one
+  const myGame = context.getGameState();
+
+  // Gets the game state by ID
+  const someGame = context.getGameState('some-game-ID-1234');
+
+  // Updates the current game state if the current player is connected to one
+  context.updateGameState({ /* Some new game state */ });
+
+  // Updates the game state by ID (needs to contain the key `id`)
+  context.updateGameState({ id: 'some-game-id-1234', /* some new game state */ });
+}
+
+// Event + Event Handlers
+module.exports = {
+  'event:name': eventHandlerName
+};
+```
