@@ -78,3 +78,59 @@ All *Event Handlers* receive 2 arguments called `context` and `payload`:
 
 1. The `context` argument is an object containing functions for operating on the state of our application, such as modifying the player state, creating a new game, etc. This object also has functions for sending or broadcasting messages to the connected clients.
 2. The `payload` is the data sent from the client-side, such as a username for loggin in or playing a spell in an active game.
+
+If we were to extend the code example above (`events/player.js`) with these it could look like this:
+
+``` js
+// Handles player login
+function playerLogin(context, payload) {
+  // Let's say a player logs in by sending their username to our server
+  const { username } = payload;
+  
+  // This would update the currently connected player state
+  context.updatePlayerState({ username });
+
+  // We could then broadcast this to everybody else
+  context.broadcast('player:login', { username });
+}
+
+// Event + Event Handlers
+module.exports = {
+  'player:login': playerLogin
+};
+```
+
+The *Context* object (the first argument to all Event Handlers) contains a bunch of functions related to the application state and sending messages to one or more clients.
+
+#### Sending messages
+
+``` js
+// Event Handler
+function eventHandlerName(context, payload) {
+
+  // Sending messages
+  // ================
+
+  // Sends a message to the connected client
+  context.send('event:name', { data });
+
+  // Sends a message to a client by an ID
+  context.sendTo('jack-1234-id', 'event:name', { data });
+
+  // Broadcasts a message to all clients (including yourself)
+  context.broadcast('event:name', { data });
+  // We can exclude ourself
+  context.broadcast('event:name', { data }, true);
+
+  // Broadcasts a message to an array of client IDs
+  const ids = ['jack-1234-id', 'jane-f89dz-id'];
+  context.broadcastTo(ids, 'event:name', { data });
+}
+
+// Event + Event Handlers
+module.exports = {
+  'event:name': eventHandlerName
+};
+```
+
+#### Operating on the application state
