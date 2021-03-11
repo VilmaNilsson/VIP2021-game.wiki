@@ -38,4 +38,6 @@ module.exports = {
 };
 ```
 
+All routes will be included within `routes/index.js`, so this is a very brief example.
+
 ## Working with WebSockets
