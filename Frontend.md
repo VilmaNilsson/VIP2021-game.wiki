@@ -228,7 +228,50 @@ export default DemoBox;
 
 #### Working with the application state
 
-TBD
+Working with the application state is done by importing the module `context`, which is an object containing (for now) two functions that operate on the application state (`getState` and `setState`).
+
+``` js
+import Context from '../context';
+
+function HomePage() {
+  const el = document.createElement('div');
+
+  // ...
+
+  // Get the current state
+  // =====================
+
+  // This fetches the current state
+  const state = Context.getState();
+  // Let's imagine we had the username stored within it,
+  // we could then use this within our HTML elements
+  const { username } = state;
+
+  // Update the current state
+  // ========================
+
+  // Let's imagine the player changed their username
+  const someNewData = { username: 'Jane' };
+  // We can pass `setState` an object, the properties of this object
+  // will be merged with the current state
+  Context.setState(someNewData);
+
+  // Or we can pass a function, which receives the previous state
+  // NOTE: this function must return an object (the new state)
+  Context.setState((previousState) => {
+    return { ...previousState, username: 'Jane' };
+  });
+
+  // ...
+
+  return el;
+}
+
+export default {
+  path: '/',
+  view: HomePage,
+};
+```
 
 ### Styles
 
