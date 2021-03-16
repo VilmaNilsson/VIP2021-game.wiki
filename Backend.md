@@ -66,9 +66,8 @@ Then we would import this within `events/index.js`:
 ``` js
 const player = require('./player');
 
-// It's important that we use the spread operator here
 module.exports = {
-  ...player
+  player,
 };
 ```
 
