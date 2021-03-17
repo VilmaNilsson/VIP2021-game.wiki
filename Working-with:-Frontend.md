@@ -122,7 +122,7 @@ export default {
 
 ### Components
 
-Components share many similarities with Views but with a couple of exceptions. Components are also functions but they **must** receive an HTML element as the only argument. What you do with this element (listen to events, send data to our WebSocket server, etc.) is up to you. This function should also return the (modified) element.
+Components share many similarities with Views but with a couple of exceptions. Components are also functions but they **must** receive an HTML element as the first argument. What you do with this element (listen to events, send data to our WebSocket server, etc.) is up to you. This function should also return the (modified) element.
 
 Since Components are parts of a View the example below will contain both.
 
