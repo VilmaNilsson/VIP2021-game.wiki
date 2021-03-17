@@ -15,6 +15,8 @@ This document contains API documentation for the objects used by WebSocket Handl
   - [context.updateGameState(nextState)](#)
   - [context.getState()](#)
 - [Object: Dispatcher (backend)](#object-dispatcher-backend)
+  - [Event: 'player:connected']()
+  - [Event: 'player:disconnected']()
   - [Dispatcher.dispatch(event, context [, payload])]()
 - [Object: PubSub (frontend)](#object-pubsub-frontend)
   - [Event: 'connection:open']()
@@ -84,6 +86,14 @@ TBD
 TBD
 
 ## Object: Dispatcher (backend)
+
+### Event: 'player:connected'
+
+TBD
+
+### Event: 'player:disconnected'
+
+TBD
 
 ### Dispatcher.dispatch(event, context [, payload])
 
