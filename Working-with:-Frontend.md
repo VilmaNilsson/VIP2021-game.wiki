@@ -7,7 +7,7 @@ All of the code related to the client-side is placed within the folder `src/`.
 The client-side can be divided into three parts:
 
 1. **Views:** these are all of the main pages of the application, such as the home page, the login page, an active game, etc.
-2. **Components:** these are smaller parts contained within a page (ie. a View), such as the navigation bar, list of station, a token, etc.
+2. **Components:** these are smaller parts contained within a page (ie. a View), such as the navigation, stations, a token, etc.
 3. **Styles:** these are all of the CSS files used within the project, these are separated into different files **but** all imported within `src/styles/index.css`.
 
 Views will consist of one or more Components.
