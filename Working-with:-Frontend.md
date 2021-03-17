@@ -129,7 +129,7 @@ Since Components are parts of a View the example below will contain both.
 **Component**
 
 ``` js
-// NOTE: Component functions should take 1 argument (HTML element)
+// NOTE: The first argument is an HTML element
 function DemoBox(el) {
 
   el.innerHTML = `
