@@ -27,7 +27,13 @@ This document contains API documentation for the objects used by WebSocket Handl
   - [PubSub.send(event [, payload])]()
   - [PubSub.ping()]()
 - [Object: Router (frontend)](#object-router-frontend)
+  - [Router.on(path, handler)]()
+  - [Router.navigate(path [, replace])]()
+  - [Router.resolve([path])]()
+  - [Router.setRoot(element)]()
 - [Object: Context (frontend)](#object-context-frontend)
+  - [Context.getState()]()
+  - [Context.setState(nextState)]()
 
 ## Object: Context (backend)
 
@@ -90,8 +96,6 @@ A [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier) for the cu
 ### Router.resolve([path])
 
 ### Router.setRoot(element)
-
-### Handler
 
 ## Object: Context (frontend)
 
