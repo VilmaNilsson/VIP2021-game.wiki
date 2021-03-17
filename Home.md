@@ -1,6 +1,6 @@
-ℹ️ In order to start working you need to compile the code and then start the HTTP and WebSocket servers. You'll find the commands under [Getting Started][start].
+In order to start working you need to compile the code and then start the HTTP and WebSocket servers. You'll find the commands under [Getting Started][start].
 
-## Table of Contents
+## Wiki
 
 - [Working with: Backend][backend]
 - [Working with: Frontend][frontend]
