@@ -1,5 +1,29 @@
-This document contains the actual API documentation of the objects and functions used for creating HTTP endpoints, WebSocket handlers, Frontend Components, etc. The documentation is split into two parts: backend and frontend.
+This document contains API documentation for the objects used by WebSocket Handlers, Views and Components.
 
-## Backend
+## Table of Contents
 
-## Frontend
+- [Object: Context (backend)](#object-context-backend)
+- [Object: Dispatcher (backend)](#object-dispatcher-backend)
+- [Object: PubSub (frontend)](#object-pubsub-frontend)
+- [Object: Router (frontend)](#object-router-frontend)
+- [Object: Context (frontend)](#object-context-frontend)
+
+## Object: Context (backend)
+
+TBD
+
+## Object: Dispatcher (backend)
+
+TBD
+
+## Object: PubSub (frontend)
+
+TBD
+
+## Object: Router (frontend)
+
+TBD
+
+## Object: Context (frontend)
+
+TBD
