@@ -3,27 +3,98 @@ This document contains API documentation for the objects used by WebSocket Handl
 ## Table of Contents
 
 - [Object: Context (backend)](#object-context-backend)
+  - [context.id](#)
+  - [context.send(event [, payload])](#)
+  - [context.sendTo(id, event [, payload])](#)
+  - [context.broadcast(event [, payload [, exclude]])](#)
+  - [context.broadcastTo(ids, event [, payload])](#)
+  - [context.broadcastToGame(event [, payload [, id]])](#)
+  - [context.getPlayerState([id])](#)
+  - [context.updatePlayerState(nextState)](#)
+  - [context.getGameState([id])](#)
+  - [context.updateGameState(nextState)](#)
+  - [context.getState()](#)
 - [Object: Dispatcher (backend)](#object-dispatcher-backend)
+  - [Dispatcher.dispatch(event, context [, payload])]()
 - [Object: PubSub (frontend)](#object-pubsub-frontend)
+  - [Event: 'connection:open']()
+  - [Event: 'connection:close']()
+  - [PubSub.subscribe(event, listener)]()
+  - [PubSub.publish(event, payload)]()
+  - [PubSub.unsubscribe(event, listener)]()
+  - [PubSub.unsubscribeAll([force])]()
+  - [PubSub.connect([url])]()
+  - [PubSub.send(event [, payload])]()
+  - [PubSub.ping()]()
 - [Object: Router (frontend)](#object-router-frontend)
 - [Object: Context (frontend)](#object-context-frontend)
 
 ## Object: Context (backend)
 
-TBD
+### context.id
+
+- {String}
+
+A [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier) for the current WebSocket connection. This is also used as the identifier for players.
+
+### context.send(event [, payload])
+
+### context.sendTo(id, event [, payload])
+
+### context.broadcast(event [, payload [, exclude]])
+
+### context.broadcastTo(ids, event [, payload])
+
+### context.broadcastToGame(event [, payload [, id]])
+
+### context.getPlayerState([id])
+
+### context.updatePlayerState(nextState)
+
+### context.getGameState([id])
+
+### context.updateGameState(nextState)
+
+### context.getState()
 
 ## Object: Dispatcher (backend)
 
-TBD
+### Dispatcher.dispatch(event, context [, payload])
 
 ## Object: PubSub (frontend)
 
-TBD
+### Event: 'connection:open'
+
+### Event: 'connection:close'
+
+### PubSub.subscribe(event, listener)
+
+### PubSub.publish(event, payload)
+
+### PubSub.unsubscribe(event, listener)
+
+### PubSub.unsubscribeAll([force])
+
+### PubSub.connect([url])
+
+### PubSub.send(event [, payload])
+
+### PubSub.ping()
 
 ## Object: Router (frontend)
 
-TBD
+### Router.on(path, handler)
+
+### Router.navigate(path [, replace])
+
+### Router.resolve([path])
+
+### Router.setRoot(element)
+
+### Handler
 
 ## Object: Context (frontend)
 
-TBD
+### Context.getState()
+
+### Context.setState(nextState)
