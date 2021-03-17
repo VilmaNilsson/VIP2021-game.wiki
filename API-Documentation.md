@@ -45,60 +45,112 @@ A [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier) for the cu
 
 ### context.send(event [, payload])
 
+TBD
+
 ### context.sendTo(id, event [, payload])
+
+TBD
 
 ### context.broadcast(event [, payload [, exclude]])
 
+TBD
+
 ### context.broadcastTo(ids, event [, payload])
+
+TBD
 
 ### context.broadcastToGame(event [, payload [, id]])
 
+TBD
+
 ### context.getPlayerState([id])
+
+TBD
 
 ### context.updatePlayerState(nextState)
 
+TBD
+
 ### context.getGameState([id])
+
+TBD
 
 ### context.updateGameState(nextState)
 
+TBD
+
 ### context.getState()
+
+TBD
 
 ## Object: Dispatcher (backend)
 
 ### Dispatcher.dispatch(event, context [, payload])
 
+TBD
+
 ## Object: PubSub (frontend)
 
 ### Event: 'connection:open'
 
+TBD
+
 ### Event: 'connection:close'
+
+TBD
 
 ### PubSub.subscribe(event, listener)
 
+TBD
+
 ### PubSub.publish(event, payload)
+
+TBD
 
 ### PubSub.unsubscribe(event, listener)
 
+TBD
+
 ### PubSub.unsubscribeAll([force])
+
+TBD
 
 ### PubSub.connect([url])
 
+TBD
+
 ### PubSub.send(event [, payload])
 
+TBD
+
 ### PubSub.ping()
+
+TBD
 
 ## Object: Router (frontend)
 
 ### Router.on(path, handler)
 
+TBD
+
 ### Router.navigate(path [, replace])
+
+TBD
 
 ### Router.resolve([path])
 
+TBD
+
 ### Router.setRoot(element)
+
+TBD
 
 ## Object: Context (frontend)
 
 ### Context.getState()
 
+TBD
+
 ### Context.setState(nextState)
+
+TBD
