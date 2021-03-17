@@ -2,13 +2,22 @@ This document contains guides for working with both the backend and frontend.
 
 ## Table of Contents
 
-- [Creating a View]()
-- [Creating reusable Components]()
+- [A chatroom application]()
+  - [Creating a View]()
+  - [Creating reusable Components]()
+  - [Sending and receiving messages]()
+  - [Working with the server and client State]()
 - [Debugging](#debugging)
 
-## Creating a View
+## A chatroom application
 
-## Creating reusable Components
+### Creating a View
+
+### Creating reusable Components
+
+### Sending and receiving messages
+
+### Working with the server and client State
 
 ## Debugging
 
