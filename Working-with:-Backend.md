@@ -1,4 +1,4 @@
-This document contains descriptions and examples. The [API documentation](https://github.com/VilmaNilsson/VIP2021-game/wiki/API) contains all function and object definitions.
+This document contains an overview of working with the Backend. The [API documentation](https://github.com/VilmaNilsson/VIP2021-game/wiki/API) contains all function and object definitions.
 
 ## Working with HTTP
 
