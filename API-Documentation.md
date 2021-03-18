@@ -2,29 +2,29 @@ This document contains API documentation for the objects used by WebSocket Handl
 
 ## Table of Contents
 
-- [Object: Context (backend)](#object-context-backend)
+- [Object: Context](#object-context-backend) [Backend]
   - [context.id()](#)
   - [context.send(event [, payload])](#)
   - [context.sendTo(id, event [, payload])](#)
   - [context.broadcast(event [, payload [, exclude]])](#)
   - [context.broadcastTo(ids, event [, payload])](#)
   - [context.broadcastToGame(event [, payload [, id]])](#)
-  - [context.addPlayer(id [, state])(#)
+  - [context.addPlayer(id [, state])](#)
   - [context.removePlayer(id)](#)
   - [context.connectToPlayer(id)](#)
   - [context.getPlayerState([id])](#)
   - [context.updatePlayerState(nextState)](#)
-  - [context.addGame(id [, state])(#)
+  - [context.addGame(id [, state])](#)
   - [context.removeGame(id)](#)
   - [context.getGameState([id])](#)
   - [context.updateGameState(nextState)](#)
   - [context.getState()](#)
   - [context.clearState()](#)
-- [Object: Dispatcher (backend)](#object-dispatcher-backend)
+- [Object: Dispatcher](#object-dispatcher-backend) [Backend]
   - [Event: 'player:connected'](#)
   - [Event: 'player:disconnected'](#)
   - [Dispatcher.dispatch(event, context [, payload])](#)
-- [Object: PubSub (frontend)](#object-pubsub-frontend)
+- [Object: PubSub](#object-pubsub-frontend) [Frontend]
   - [Event: 'connection:open'](#)
   - [Event: 'connection:close'](#)
   - [PubSub.subscribe(event, listener)](#)
@@ -34,12 +34,12 @@ This document contains API documentation for the objects used by WebSocket Handl
   - [PubSub.connect([url])](#)
   - [PubSub.send(event [, payload])](#)
   - [PubSub.ping()](#)
-- [Object: Router (frontend)](#object-router-frontend)
+- [Object: Router](#object-router-frontend) [Frontend]
   - [Router.on(path, handler)](#)
   - [Router.navigate(path [, replace])](#)
   - [Router.resolve([path])](#)
   - [Router.setRoot(element)](#)
-- [Object: Context (frontend)](#object-context-frontend)
+- [Object: Context](#object-context-frontend) [Frontend]
   - [context.getState()](#)
   - [context.setState(nextState)](#)
   - [context.setCache(key, value)](#)
@@ -72,6 +72,18 @@ TBD
 
 TBD
 
+### context.addPlayer(id [, state])
+
+TBD
+
+### context.removePlayer(id)
+
+TBD
+
+### context.connectToPlayer(id)
+
+TBD 
+
 ### context.getPlayerState([id])
 
 TBD
@@ -79,6 +91,14 @@ TBD
 ### context.updatePlayerState(nextState)
 
 TBD
+
+### context.addGame(id [, state])
+
+TBD
+
+### context.removeGame(id)
+
+TBD 
 
 ### context.getGameState([id])
 
@@ -164,10 +184,22 @@ TBD
 
 ## Object: Context (frontend)
 
-### Context.getState()
+### context.getState()
 
 TBD
 
-### Context.setState(nextState)
+### context.setState(nextState)
+
+TBD
+
+### context.setCache(key, value)
+
+TBD
+
+### context.getCache(key)
+
+TBD
+
+### context.send(event [, payload])
 
 TBD
