@@ -54,11 +54,18 @@ Returns the [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier) 
 
 ### context.send(event [, payload])
 
-TBD
+* `event` {String} The event name.
+* `payload` {Object} The message payload.
+
+Sends a message to the connected client in the format of `{ event, payload }`.
 
 ### context.sendTo(id, event [, payload])
 
-TBD
+* `id` {String} The client ID (see `context.id()`).
+* `event` {String} The event name.
+* `payload` {Object} The message payload.
+
+Sends a message to a connected client, by `id`, in the format of `{ event, payload }`.
 
 ### context.broadcast(event [, payload [, exclude]])
 
@@ -110,7 +117,11 @@ TBD
 
 ### context.getState()
 
-TBD
+Returns the complete server state.
+
+### context.clearState()
+
+Clears the whole state into `{ players: {}, games: {} }` and then returns this object.
 
 ## Object: Dispatcher (backend)
 
