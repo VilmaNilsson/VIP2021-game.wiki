@@ -24,7 +24,7 @@ The client-side can be divided into four parts:
 3. **Events:** these are the event handlers for websocket and custom events.
 4. **Styles:** these are all of the CSS files used within the project, these are separated into different files **but** all imported within `src/styles/index.css`.
 
-Views will consist of one or more Components.
+*Views will consist of one or more Components.*
 
 ### Views
 
