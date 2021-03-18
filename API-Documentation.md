@@ -28,7 +28,7 @@ This document contains API documentation for the objects used by WebSocket Handl
   - [Event: 'connection:open'](#)
   - [Event: 'connection:close'](#)
   - [PubSub.subscribe(event, listener)](#)
-  - [PubSub.publish(event, payload)](#)
+  - [PubSub.publish(event [, payload])](#)
   - [PubSub.unsubscribe(event, listener)](#)
   - [PubSub.unsubscribeAll([force])](#)
   - [PubSub.connect([url])](#)
@@ -161,90 +161,124 @@ Clears the whole state into `{ players: {}, games: {} }` and then returns this o
 
 ### Event: 'player:connected'
 
-TBD
+* `payload` {Object} Contains the key `connectedAt` with a timestamp from `Date.now()`.
+
+Emitted whenever a new WebSocket connection is made.
 
 ### Event: 'player:disconnected'
 
-TBD
+* `payload` {Object} Contains the key `disconnectedAt` with a timestamp from `Date.now()`.
+
+Emitted whenever a WebSocket connection is closed.
 
 ### Dispatcher.dispatch(event, context [, payload])
 
-TBD
+* `event` {String} The event name.
+* `context` {Object} See `Object: Context (backend)`.
+* `payload` {Object} The message payload. Default `{}`.
 
 ## Object: PubSub (frontend)
 
 ### Event: 'connection:open'
 
-TBD
+Emitted whenever a new WebSocket connection is made.
 
 ### Event: 'connection:close'
 
-TBD
+Emitted whenever a WebSocket connection is closed.
 
 ### PubSub.subscribe(event, listener)
 
-TBD
+* `event` {String} The event name.
+* `listener` {Function | HTMLElement} The function or element which will receive the event.
 
-### PubSub.publish(event, payload)
+Adds a listener to `event`.
 
-TBD
+### PubSub.publish(event [, payload])
+
+* `event` {String} The event name.
+* `payload` {Object} The message payload. Default: `{}`.
+
+Publishes an `event` to all listeners with `payload`.
 
 ### PubSub.unsubscribe(event, listener)
 
-TBD
+* `event` {String} The event name.
+* `listener` {Function | HTMLElement} The listener that wants to unsubscribe.
+
+Unsubscribes a `listener` from an `event`.
 
 ### PubSub.unsubscribeAll([force])
 
-TBD
+* `force` {Boolean} Wether we should unsubscribe all listeners or not. Default: `false`.
+
+Unsubscribes all HTMLElement listeners, with `force` all functions will also be unsubscribed.
 
 ### PubSub.connect([url])
 
-TBD
+* `url` {String} WebSocket URL. Default: `null`
+
+Opens a new WebSocket connection. If no URL is specified we'll try the previous one (if it exists).
 
 ### PubSub.send(event [, payload])
 
-TBD
+* `event` {String} The event name.
+* `payload` {Object} The message payload. Default: `{}`.
+
+Sends a message to the connected WebSocket server in the format of `{ event, payload }`.
 
 ### PubSub.ping()
 
-TBD
+Sends a *ping* message to the connected WebSocket server in order to keep the connection alive. This is called automatically ever 10 seconds if no message has been sent or received during that time.
 
 ## Object: Router (frontend)
 
 ### Router.on(path, handler)
 
-TBD
+* `path` {String} The URL.
+* `handler` {Object} The path handler is an object of two keys: `path` and `view`.
+
+Adds a `handler` that will invoke the `view` whenever the browser URL is the same as `path`.
 
 ### Router.navigate(path [, replace])
 
-TBD
+* `path` {String} The URL.
+* `replace` {Boolean} Resets the push history. Default: `false`.
+
+Navigate from one URL to another, this is added to the browser push history (unless `replace` is `true`).
 
 ### Router.resolve([path])
 
-TBD
+* `path` {String} The URL. Default: `null`.
+
+Tries to resolve `path` by checking if a `handler` exists and then invoking the `view` function of that `handler`.
 
 ### Router.setRoot(element)
 
-TBD
+* `element` {HTMLElement} The root element.
+
+Sets the root HTMLElement where *Views* will be mounted.
 
 ## Object: Context (frontend)
 
 ### context.getState()
 
-TBD
+Returns the current client state.
 
 ### context.setState(nextState)
 
-TBD
+* `nextState` {Object | Function} The new state to be merged with the old.
+
+Merges the current client state with `nextState`. If called with a function this will receive the previous state and should return the `nextState`.
 
 ### context.setCache(key, value)
 
-TBD
+Wrapper function for `window.localStorage.setItem`.
 
 ### context.getCache(key)
 
-TBD
+Wrapper function for `window.localStorage.getItem`.
 
 ### context.send(event [, payload])
 
-TBD
+See `PubSub.send`.
