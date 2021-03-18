@@ -1,5 +1,13 @@
 This document contains an overview of working with the Backend. The [API documentation](https://github.com/VilmaNilsson/VIP2021-game/wiki/API) contains all function and object definitions.
 
+## Table of Contents
+
+- [Working with HTTP](#working-with-http)
+- [Working with WebSockets](#working-with-websockets)
+  - [Event Handler](#event-handler)
+    - [Sending messages](#sending-messages)
+    - [Operating on the application state](#operating-on-the-application-state)
+
 ## Working with HTTP
 
 The HTTP routing is done via [Express](https://expressjs.com). All routes are placed within the folder `routes/`.
