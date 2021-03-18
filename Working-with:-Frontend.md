@@ -256,11 +256,10 @@ function HomePage() {
   // will be merged with the current state
   Context.setState(someNewData);
 
-  // Or we can pass a function, which receives the previous state
-  // NOTE: this function must return an object (the new state)
-  Context.setState((previousState) => {
-    return { ...previousState, username: 'Jane' };
-  });
+  // Or we'll get the current state, add to it, and then update it
+  const state = context.getState();
+  state.players = [...state.players, 'Jackie'];
+  context.setState(state);
 
   // ...
 
