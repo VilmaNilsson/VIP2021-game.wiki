@@ -91,6 +91,7 @@ function playerLogin(context, payload) {
 
   // We could then broadcast this to everybody else
   context.broadcast('player:login', { username });
+  // Or within a game: context.broadcastToGame(...);
 }
 
 // Event + Event Handlers
@@ -108,7 +109,7 @@ The *Context* object (the first argument to all Event Handlers) contains a bunch
 function eventHandlerName(context, payload) {
  
   // The currently connected WebSocket ID
-  const myID = context.id;
+  const myID = context.id();
 
   // Sends a message to the connected client
   context.send('event:name', { data });
@@ -125,6 +126,8 @@ function eventHandlerName(context, payload) {
   const ids = ['jack-1234-id', 'jane-f89dz-id'];
   context.broadcastTo(ids, 'event:name', { data });
 
+  // Broadcasts a message to everyone within the current game
+  context.broadcastToGame('event:name', { payload });
 }
 
 // Event + Event Handlers
@@ -145,11 +148,14 @@ function eventHandlerName(context, payload) {
   // Gets the player state of a client by ID
   const someone = context.getPlayerState('jack-1234-id');
 
+  // Gets a player by a property
+  const someoneElse = context.getPlayerState({ username: 'Jackie' });
+
   // Updates the current player state of the connected client
   context.updatePlayerState({ username: 'JaneDoe' });
 
-  // Updates the player state of a client by ID (needs to contain the key `id`)
-  context.updatePlayerState({ id: 'jack-1234-id', username: 'Jackie' });
+  // Updates the player state of a client by ID
+  context.updatePlayerState({ username: 'Jackie' }, 'jack-1234-id');
 
   // Gets the current game state if the current player is connected to one
   const myGame = context.getGameState();
@@ -157,11 +163,14 @@ function eventHandlerName(context, payload) {
   // Gets the game state by ID
   const someGame = context.getGameState('some-game-ID-1234');
 
+  // Gets a game by a property
+  const anotherGame = context.getGameState({ name: 'Someones cool game' });
+
   // Updates the current game state if the current player is connected to one
   context.updateGameState({ /* Some new game state */ });
 
-  // Updates the game state by ID (needs to contain the key `id`)
-  context.updateGameState({ id: 'some-game-id-1234', /* some new game state */ });
+  // Updates the game state by ID
+  context.updateGameState({ /* some new game state */ }, 'some-game-id-1234');
 }
 
 // Event + Event Handlers
