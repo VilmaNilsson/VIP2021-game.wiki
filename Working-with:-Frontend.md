@@ -17,11 +17,12 @@ This document contains an overview of working with the Frontend. The [API docume
 
 All of the code related to the client-side is placed within the folder `src/`.
 
-The client-side can be divided into three parts:
+The client-side can be divided into four parts:
 
 1. **Views:** these are all of the main pages of the application, such as the home page, the login page, an active game, etc.
 2. **Components:** these are smaller parts contained within a page (ie. a View), such as the navigation, stations, a token, etc.
-3. **Styles:** these are all of the CSS files used within the project, these are separated into different files **but** all imported within `src/styles/index.css`.
+3. **Events:** these are the event handlers for websocket and custom events.
+4. **Styles:** these are all of the CSS files used within the project, these are separated into different files **but** all imported within `src/styles/index.css`.
 
 Views will consist of one or more Components.
 
