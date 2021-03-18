@@ -32,6 +32,9 @@ DEBUG.PubSub.publish('event:name', { payload });
 // Get the server state
 DEBUG.PubSub.publish('debug:state');
 
+// Clear the server state
+DEBUG.PubSub.publish('debug:state:clear');
+
 // Manually navigate to a view
 DEBUG.Router.navigate('/game');
 
