@@ -1,5 +1,18 @@
 This document contains an overview of working with the Frontend. The [API documentation](https://github.com/VilmaNilsson/VIP2021-game/wiki/API) contains all function and object definitions.
 
+## Table of Contents
+
+- [The Client-Side](#the-client-side)
+  - [Views](#views)
+    - [Listening to WebSocket Events](#listening-to-websocket-events)
+    - [Sending data to our WebSocket server](#sending-data-to-our-websocket-server)
+  - [Components](#components)
+    - [Navigation](#navigation)
+    - [Working with the application state](#working-with-the-application-state)
+  - [Event Handlers](#event-handlers)
+  - [Styles](#styles)
+ 
+
 ## The Client-Side
 
 All of the code related to the client-side is placed within the folder `src/`.
@@ -271,6 +284,24 @@ export default {
   view: HomePage,
 };
 ```
+
+### Event Handlers
+
+The frontend has a folder called `events` where we'll store our websocket event handlers (just like the backend does).
+
+For example we could have a function that listens to whenever we receive the event `chat:message`:
+
+``` js
+function chatMessage(context, payload) {
+  // Do something
+}
+
+export default {
+  'chat:message': chatMessage,
+};
+```
+
+These event handlers receive (just like the backend) two arguments; the context (working with state and sending messages) and the payload (the data we received). Check the API documentation for further information on what functions the `context` object has.
 
 ### Styles
 
