@@ -13,11 +13,11 @@ This document contains API documentation for the objects used by WebSocket Handl
   - [context.removePlayer(id)](#)
   - [context.connectToPlayer(id)](#)
   - [context.getPlayerState([id])](#)
-  - [context.updatePlayerState(nextState)](#)
+  - [context.updatePlayerState(nextState [, id])](#)
   - [context.addGame(id [, state])](#)
   - [context.removeGame(id)](#)
   - [context.getGameState([id])](#)
-  - [context.updateGameState(nextState)](#)
+  - [context.updateGameState(nextState [, id])](#)
   - [context.getState()](#)
   - [context.clearState()](#)
 - [Object: Dispatcher](#object-dispatcher-backend) [Backend]
@@ -55,7 +55,7 @@ Returns the [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier) 
 ### context.send(event [, payload])
 
 * `event` {String} The event name.
-* `payload` {Object} The message payload.
+* `payload` {Object} The message payload. Default: `{}`.
 
 Sends a message to the connected client in the format of `{ event, payload }`.
 
@@ -63,57 +63,91 @@ Sends a message to the connected client in the format of `{ event, payload }`.
 
 * `id` {String} The client ID (see `context.id()`).
 * `event` {String} The event name.
-* `payload` {Object} The message payload.
+* `payload` {Object} The message payload. Default: `{}`.
 
 Sends a message to a connected client, by `id`, in the format of `{ event, payload }`.
 
 ### context.broadcast(event [, payload [, exclude]])
 
-TBD
+* `event` {String} The event name.
+* `payload` {Object} The message payload. Default: `{}`.
+* `exclude` {Boolean} Exclude the connected client from the broadcast. Default: `false`.
+
+Broadcasts a message to all connected clients in the format of `{ event, payload }`. 
 
 ### context.broadcastTo(ids, event [, payload])
 
-TBD
+* `ids` {Array} An array of client IDs.
+* `event` {String} The event name.
+* `payload` {Object} The message payload. Default: `{}`.
+
+Broadcasts a message to an array of client IDs in the format of `{ event, payload }`.
 
 ### context.broadcastToGame(event [, payload [, id]])
 
-TBD
+* `event` {String} The event name.
+* `payload` {Object} The message payload. Default: `{}`.
+* `id` {String} The game ID. Default: the connected client´s game ID.
+
+Broadcasts a message to all players within a game in the format of `{ event, payload }`.
 
 ### context.addPlayer(id [, state])
 
-TBD
+* `id` {String} The client ID (see `context.id()`).
+* `state` {Object} The initial state of a new player. Default: `{}`.
+
+Adds another player to the server state. **Note** that this is done automatically whenever a new WebSocket connection is made.
 
 ### context.removePlayer(id)
 
-TBD
+* `id` {String} The client ID (see `context.id()`).
+
+Removes a player from the server state.
 
 ### context.connectToPlayer(id)
 
-TBD 
+* `id` {String} The client ID (see `context.id()`).
+
+Assigns the current connected client to another client ID. This is useful when reconnecting a player to an old client ID.
 
 ### context.getPlayerState([id])
 
-TBD
+* `id` {String | Object} The client ID (see `context.id()`) or an object of properties to find a player by. Default: `null`
 
-### context.updatePlayerState(nextState)
+Gets the player state from: the connected client (when `id` is `null`), by `id` or by an object of properties.
 
-TBD
+### context.updatePlayerState(nextState [, id])
+
+* `nextState` {Object} An object of properties to merge with the existing player state. Default: `{}`.
+* `id` {String} The client ID (see `context.id()`).
+
+Merges `nextState` with the player state of the; connected client or a client by `id`.
 
 ### context.addGame(id [, state])
 
-TBD
+* `id` {String} The game ID.
+* `state` {Object} The initial state of a new game. Default: `{}`.
+
+Adds another game to the server state.
 
 ### context.removeGame(id)
 
-TBD 
+* `id` {String} The game ID.
+
+Removes a game from the server state.
 
 ### context.getGameState([id])
 
-TBD
+* `id` {String | Object} The game ID or an object of properties to find a game by. Default: `null`
 
-### context.updateGameState(nextState)
+Gets the game state from: the connected client (when `id` is `null`), by `id` or by an object of properties.
 
-TBD
+### context.updateGameState(nextState [, id])
+
+* `nextState` {Object} An object of properties to merge with the existing game state. Default: `{}`.
+* `id` {String} The game ID.
+
+Merges `nextState` with the game state of the; connected client or a game by `id`.
 
 ### context.getState()
 
