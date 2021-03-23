@@ -4,13 +4,17 @@ We recommend that you start by reading through the overviews of working with the
 
 ## Wiki
 
-- [Guides][guides]
 - [API Documentation][api]
+- [Guides][guides]
+- [Game state][game]
+- [Spells][spells]
 - [Working with: Backend][backend]
 - [Working with: Frontend][frontend]
 
 [backend]: https://github.com/VilmaNilsson/VIP2021-game/wiki/Working-with:-Backend
 [frontend]: https://github.com/VilmaNilsson/VIP2021-game/wiki/Working-with:-Frontend
 [guides]: https://github.com/VilmaNilsson/VIP2021-game/wiki/Guides
+[game]: https://github.com/VilmaNilsson/VIP2021-game/wiki/Game-state
+[spells]: https://github.com/VilmaNilsson/VIP2021-game/wiki/Spells
 [api]: https://github.com/VilmaNilsson/VIP2021-game/wiki/API-Documentation
 [start]: https://github.com/VilmaNilsson/VIP2021-game/blob/main/README.md#getting-started
