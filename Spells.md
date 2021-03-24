@@ -46,3 +46,18 @@ module.exports = {
   'spell:lock:station': lockStationSpell,
 };
 ```
+
+If we instead wanted our lock spell to last up until the next salary we would call `context.onNextGameTick(callback)`, which takes a callback (just like setTimeout) but calls this callback on the next salary (only once).
+
+``` js
+function lockStationSpell(context, payload) {
+  // ... lock the station ...
+
+  // Pass a function that will be called on the next salary
+  context.onNextGameTick(() => {
+    // ... unlock the station ...
+  });
+}
+
+// ...
+```
