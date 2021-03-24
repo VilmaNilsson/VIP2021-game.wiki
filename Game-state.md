@@ -2,12 +2,12 @@ This document contains an overview of the state of an active game.
 
 ## Table of Contents
 
-- [Entities]()
-  - [Game]()
-  - [Station]()
-  - [Team]()
-  - [Player]()
-- [Example: Game state]()
+- [Entities](#entities)
+  - [Game](#game)
+  - [Station](#station)
+  - [Team](#team)
+  - [Player](#player)
+- [Example: Game state](#example-game-state)
 
 ## Entities
 
