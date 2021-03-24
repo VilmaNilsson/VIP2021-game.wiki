@@ -7,7 +7,8 @@ This document contains an overview of the state of an active game.
   - [Station](#station)
   - [Team](#team)
   - [Player](#player)
-- [Example: Game state](#example-game-state)
+  - [Example: Game state](#example-game-state)
+- [Game life cycle](#game-life-cycle)
 
 ## Entities
 
@@ -193,7 +194,7 @@ const Player = {
 };
 ```
 
-## Example: Game state
+### Example: Game state
 
 Here's an example of a small active game of three teams:
 
@@ -546,4 +547,26 @@ const Game = {
     },
   },
 };
+```
+
+## Game life cycle
+
+Creating a new game (for now) is done by sending the `game:create` event, coupled with this you can send a payload containing `{ name, nrOfTeams, nrOfStations }` (defaults to 4 teams and 6 stations).
+
+In the browser console you would do it by:
+
+``` js
+DEBUG.PubSub.send('game:create', { name: 'My game', nrOfTeams: 2, nrOfStations: 4 });
+```
+
+This creates the game **but** it does **not** start the game. Starting the game is done by sending the event `game:start`. I've added (for testing purposes) two keys to the payload `{ planDuration, playDuration }` which are the duration of our phases *in seconds*. If these are not sent we'll use our default values for these (30 seconds and 5 minutes respectively).
+
+``` js
+DEBUG.PubSub.send('game:start', { planDuration: 10, playDuration: 50 });
+```
+
+I've added the spell "Lock Station" which locks a station until the next salary. You can try this out by sending:
+
+``` js
+DEBUG.PubSub.send('spell:lock:station', { station: 0 }); // 0 is the station index
 ```
