@@ -28,14 +28,14 @@ In the browser console you have access to the object `DEBUG` which contains refe
 For example, within the browser console you could run:
 
 ``` js
-// Manually publish an event
+// Manually publish an event (for the frontend)
 DEBUG.PubSub.publish('event:name', { payload });
 
-// Get the server state
-DEBUG.PubSub.publish('debug:state');
+// Get the server state (by sending a message)
+DEBUG.PubSub.send('debug:state');
 
 // Clear the server state
-DEBUG.PubSub.publish('debug:state:clear');
+DEBUG.PubSub.send('debug:state:clear');
 
 // Manually navigate to a view
 DEBUG.Router.navigate('/game');
