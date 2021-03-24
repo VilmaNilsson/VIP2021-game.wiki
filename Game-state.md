@@ -1,5 +1,14 @@
 This document contains an overview of the state of an active game.
 
+## Table of Contents
+
+- [Entities]()
+  - [Game]()
+  - [Station]()
+  - [Team]()
+  - [Player]()
+- [Example: Game state]()
+
 ## Entities
 
 An active game consists of 4 entities, each of these is something that can be affected by player actions (swapping a token, logging into a station, etc.) or spells (lock a station, longer login durations, etc.). These entities are: Game, Station, Team and Player. The three latter are contained within a Game.
