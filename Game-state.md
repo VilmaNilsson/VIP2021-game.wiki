@@ -41,7 +41,7 @@ const Game = {
     nrOfSalaries: 10,
     // The current active phase
     phase: {
-      // 0 = no phase, 1 = plan, 2 = play
+      // 0 = game lobby, 1 = plan, 2 = play, 3 = game over
       type: 0,
       // Timestamp of when the phase started
       start: 0,
@@ -88,15 +88,25 @@ const Station = {
 
 The `racks` attribute of a station will be based on the number of teams (each team has their own rack of tokens).
 
-Lets say we have a game of three teams, that would mean each station would have three racks of tokens.
+Lets say we have a game of three teams, that would mean each station would have three racks, where each rack consists of slots equal to the number of tokens (and each slot contains one token).
 
 ``` js
 const Station = {
   // ...
   racks: [
-    { tokens: [0, 1, 2, 0, 4, 6, 1, 7] },
-    { tokens: [1, 1, 5, 4, 3, 7, -1, 0] },  // -1 = empty slot
-    { tokens: [5, 4, 1, 2, 2, 2, 0, 0] },
+    {
+      slots: [
+        { token: 0 }, // The token value is an index (from the array of tokens, see blow)
+        { token: 1 },
+        { token: 2 },
+        { token: 0 },
+        { token: 4 },
+        { token: 6 },
+        { token: -1 }, // -1 = means the slot is empty
+        { token: 7 },
+      ]
+    },
+    // etc.
   ],
 };
 ```
@@ -241,9 +251,42 @@ const Game = {
       },
       // NOTE: These are in the same order as the teams
       racks: [
-        { tokens: [0, 1, 2, 0, 4, 6, 1, 7] },
-        { tokens: [1, 1, 5, 4, 3, 7, 1, 0] },
-        { tokens: [5, 4, 1, 2, 2, 2, 0, 0] },
+         {
+          slots: [
+            { token: 0 }, // The token value is an index (from the array of tokens, see blow)
+            { token: 1 },
+            { token: 2 },
+            { token: 0 },
+            { token: 4 },
+            { token: 6 },
+            { token: -1 }, // -1 = means the slot is empty
+            { token: 7 },
+          ]
+        },
+        {
+          slots: [
+            { token: 0 }, // The token value is an index (from the array of tokens, see blow)
+            { token: 1 },
+            { token: 2 },
+            { token: 0 },
+            { token: 4 },
+            { token: 6 },
+            { token: -1 }, // -1 = means the slot is empty
+            { token: 7 },
+          ]
+        },
+        {
+          slots: [
+            { token: 0 }, // The token value is an index (from the array of tokens, see blow)
+            { token: 1 },
+            { token: 2 },
+            { token: 0 },
+            { token: 4 },
+            { token: 6 },
+            { token: -1 }, // -1 = means the slot is empty
+            { token: 7 },
+          ]
+        },
       ],
     },
     {
@@ -263,9 +306,42 @@ const Game = {
       },
       // NOTE: These are in the same order as the teams
       racks: [
-        { tokens: [0, 1, 2, 0, 4, 6, 1, 7] },
-        { tokens: [1, 1, 5, 4, 3, 7, 1, 0] },
-        { tokens: [5, 4, 1, 2, 2, 2, 0, 0] },
+         {
+          slots: [
+            { token: 0 }, // The token value is an index (from the array of tokens, see blow)
+            { token: 1 },
+            { token: 2 },
+            { token: 0 },
+            { token: 4 },
+            { token: 6 },
+            { token: -1 }, // -1 = means the slot is empty
+            { token: 7 },
+          ]
+        },
+        {
+          slots: [
+            { token: 0 }, // The token value is an index (from the array of tokens, see blow)
+            { token: 1 },
+            { token: 2 },
+            { token: 0 },
+            { token: 4 },
+            { token: 6 },
+            { token: -1 }, // -1 = means the slot is empty
+            { token: 7 },
+          ]
+        },
+        {
+          slots: [
+            { token: 0 }, // The token value is an index (from the array of tokens, see blow)
+            { token: 1 },
+            { token: 2 },
+            { token: 0 },
+            { token: 4 },
+            { token: 6 },
+            { token: -1 }, // -1 = means the slot is empty
+            { token: 7 },
+          ]
+        },
       ],
     },
     {
@@ -284,9 +360,42 @@ const Game = {
       },
       // NOTE: These are in the same order as the teams
       racks: [
-        { tokens: [0, 1, 2, 0, 4, 6, 1, 7] },
-        { tokens: [1, 1, 5, 4, 3, 7, 1, 0] },
-        { tokens: [5, 4, 1, 2, 2, 2, 0, 0] },
+         {
+          slots: [
+            { token: 0 }, // The token value is an index (from the array of tokens, see blow)
+            { token: 1 },
+            { token: 2 },
+            { token: 0 },
+            { token: 4 },
+            { token: 6 },
+            { token: -1 }, // -1 = means the slot is empty
+            { token: 7 },
+          ]
+        },
+        {
+          slots: [
+            { token: 0 }, // The token value is an index (from the array of tokens, see blow)
+            { token: 1 },
+            { token: 2 },
+            { token: 0 },
+            { token: 4 },
+            { token: 6 },
+            { token: -1 }, // -1 = means the slot is empty
+            { token: 7 },
+          ]
+        },
+        {
+          slots: [
+            { token: 0 }, // The token value is an index (from the array of tokens, see blow)
+            { token: 1 },
+            { token: 2 },
+            { token: 0 },
+            { token: 4 },
+            { token: 6 },
+            { token: -1 }, // -1 = means the slot is empty
+            { token: 7 },
+          ]
+        },
       ],
     },
   ],
