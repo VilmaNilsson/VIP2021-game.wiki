@@ -343,6 +343,98 @@ const Game = {
   ],
   // Players will be an object of { 'player-id': { playerObject } }
   players: {
+    'd9ei-kf7d-1d6e': {
+      // This player is in Team 1
+      team: 0,
+      defaults: {
+        locked: false,
+        immune: false,
+        silenced: false,
+        loginTimeMultiplier: 1,
+        inStation: -1,
+        pocket: -1,
+        pocketLocked: false,
+        temporaryPocket: -1,
+        temporaryPocketLocked: true,
+        spells: [],
+      },
+      properties: {
+        locked: false,
+        immune: false,
+        silenced: false,
+        loginTimeMultiplier: 1,
+        // This player is inside the third station
+        inStation: 2,
+        // And has a "D" token in their pocket
+        pocket: 3,
+        pocketLocked: false,
+        temporaryPocket: -1,
+        temporaryPocketLocked: true,
+        spells: [],
+      },
+    },
+    '7fjk-4dd7-v4s5': {
+      // This player is in Team 2
+      team: 1,
+      defaults: {
+        locked: false,
+        immune: false,
+        silenced: false,
+        loginTimeMultiplier: 1,
+        inStation: -1,
+        pocket: -1,
+        pocketLocked: false,
+        temporaryPocket: -1,
+        temporaryPocketLocked: true,
+        spells: [],
+      },
+      properties: {
+        // This player is currently locked (could be an Annoy spell)
+        locked: true,
+        immune: false,
+        silenced: false,
+        loginTimeMultiplier: 1,
+        // This player is inside the first station
+        inStation: 0,
+        pocket: -1,
+        pocketLocked: false,
+        temporaryPocket: -1,
+        temporaryPocketLocked: true,
+        spells: [],
+      },
+    },
+    'k77d-5dt4-q4we': {
+      // This player is in Team 3
+      team: 2,
+      defaults: {
+        locked: false,
+        immune: false,
+        silenced: false,
+        loginTimeMultiplier: 1,
+        inStation: -1,
+        pocket: -1,
+        pocketLocked: false,
+        temporaryPocket: -1,
+        temporaryPocketLocked: true,
+        spells: [],
+      },
+      properties: {
+        locked: false,
+        immune: false,
+        silenced: false,
+        loginTimeMultiplier: 1,
+        // This player is inside the second station
+        inStation: 1,
+        // This player has an "A" in the pocket
+        pocket: 0,
+        pocketLocked: false,
+        // This player has an "A" in their temporary pocket
+        temporaryPocket: 0,
+        // Which they've unlocked
+        temporaryPocketLocked: false,
+        spells: [],
+      },
+    },
   },
 };
 ```
