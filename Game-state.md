@@ -188,5 +188,161 @@ const Player = {
 Here's an example of a small active game of three teams:
 
 ``` js
-
+const Game = {
+  id: 'r84i-kg94-d7g6',
+  name: 'The Game',
+  intervalId: 147,
+  callbacks: [],
+  defaults: {
+    planPhaseDuration: 30,
+    playPhaseDuration: 60 * 5,
+    nrOfSalaries: 10,
+    phase: {
+      type: 0,
+      start: 0,
+    }
+  },
+  properties: {
+    planPhaseDuration: 30,
+    playPhaseDuration: 300, // 300 seconds = 5 minutes
+    nrOfSalaries: 10,
+    phase: {
+      type: 2,
+      start: 127594719239,
+    }
+  },
+  // Available tokens
+  tokens: [
+    { name: 'A' },
+    { name: 'B' },
+    { name: 'C' },
+    { name: 'D' },
+    { name: 'E' },
+    { name: 'F' },
+    { name: 'G' },
+    { name: 'H' },
+  ],
+  // Stations 
+  stations: [
+    {
+      name: 'Station 1',
+      defaults: {
+        locked: false,
+        loginTime: 5,
+        loginMultiplier: 1,
+        salaryMultiplier: 1,
+      },
+      properties: {
+        // This station happens to be locked
+        locked: true,
+        loginTime: 5,
+        loginMultiplier: 1,
+        salaryMultiplier: 1,
+      },
+      // NOTE: These are in the same order as the teams
+      racks: [
+        { tokens: [0, 1, 2, 0, 4, 6, 1, 7] },
+        { tokens: [1, 1, 5, 4, 3, 7, 1, 0] },
+        { tokens: [5, 4, 1, 2, 2, 2, 0, 0] },
+      ],
+    },
+    {
+      name: 'Station 2',
+      defaults: {
+        locked: false,
+        loginTime: 5,
+        loginMultiplier: 1,
+        salaryMultiplier: 1,
+      },
+      properties: {
+        locked: false,
+        loginTime: 5,
+        loginMultiplier: 1,
+        // Every team gets 50% more salary from this station
+        salaryMultiplier: 1.5,
+      },
+      // NOTE: These are in the same order as the teams
+      racks: [
+        { tokens: [0, 1, 2, 0, 4, 6, 1, 7] },
+        { tokens: [1, 1, 5, 4, 3, 7, 1, 0] },
+        { tokens: [5, 4, 1, 2, 2, 2, 0, 0] },
+      ],
+    },
+    {
+      name: 'Station 3',
+      defaults: {
+        locked: false,
+        loginTime: 5,
+        loginMultiplier: 1,
+        salaryMultiplier: 1,
+      },
+      properties: {
+        locked: false,
+        loginTime: 5,
+        loginMultiplier: 1,
+        salaryMultiplier: 1,
+      },
+      // NOTE: These are in the same order as the teams
+      racks: [
+        { tokens: [0, 1, 2, 0, 4, 6, 1, 7] },
+        { tokens: [1, 1, 5, 4, 3, 7, 1, 0] },
+        { tokens: [5, 4, 1, 2, 2, 2, 0, 0] },
+      ],
+    },
+  ],
+  // Teams
+  teams: [
+    {
+      name: 'Team 1',
+      crew: 2,
+      defaults: {
+        score: 0,
+        locked: false,
+        loginMultiplier: 1,
+        salaryMultiplier: 1,
+      },
+      properties: {
+        score: 25,
+        locked: false,
+        loginMultiplier: 1,
+        salaryMultiplier: 1,
+      },
+    },
+    {
+      name: 'Team 2',
+      crew: 4,
+      defaults: {
+        score: 0,
+        locked: false,
+        loginMultiplier: 1,
+        salaryMultiplier: 1,
+      },
+      properties: {
+        score: 19,
+        locked: false,
+        loginMultiplier: 1,
+        salaryMultiplier: 1,
+      },
+    },
+    {
+      name: 'Team 3',
+      crew: 0,
+      defaults: {
+        score: 0,
+        locked: false,
+        loginMultiplier: 1,
+        salaryMultiplier: 1,
+      },
+      properties: {
+        score: 10,
+        locked: false,
+        loginMultiplier: 1,
+        salaryMultiplier: 1,
+      },
+    },
+  ],
+  // Players will be an object of { 'player-id': { playerObject } }
+  players: {
+  },
+};
 ```
