@@ -92,7 +92,7 @@ const Station = {
 };
 ```
 
-These `tokens` arrays are the token slots and each slot contains an index of the token (which is stored within a game).
+These `tokens` arrays are the token slots and each slot contains an index of the token (which is stored within a game). These arrays are what we'll use to determine what team has the most tokens (in order to calculate their salary).
 
 ``` js
 const Game = {
@@ -114,6 +114,70 @@ Do note that the tokens will most likely contain paths to icon files in the futu
 
 ### Team
 
+A team has the following attributes:
+
+``` js
+const Team = {
+  // Name of the team (might be automatically generated)
+  name: '',
+  // Index of what Crew the team has chosen (this will be stored somewhere else)
+  crew: -1,
+  // Default values
+  defaults: {
+    // The team score (from salaries)
+    score: 0,
+    // Wether the whole team is locked or not
+    locked: false,
+    // The team could have longer login times
+    loginMultiplier: 1,
+    // The team could get more or less salary
+    salaryMultiplier: 1,
+  },
+  // Modified values
+  properties: {},
+};
+```
+
 ### Player
 
+A player has the following attributes:
+
+``` js
+const Player = {
+  // Array index of what team the player has joined (-1 = none)
+  team: -1,
+  // Default values
+  defaults: {
+    // If the player is able to do anything
+    locked: false,
+    // If the player is immune to spells
+    immune: false,
+    // If the player is unable to cast spells
+    silenced: false,
+    // The player might have longer login times
+    loginTimeMultiplier: 1,
+    // What station (index) the player is logged into
+    inStation: -1,
+    // Index of the current token in the pocket (-1 = none)
+    pocket: -1,
+    // If the temporary pocket is locked
+    pocketLocked: false,
+    // Index of the current token in the temporary pocket (-1 = none)
+    temporaryPocket: -1,
+    // If the temporary pocket is locked
+    temporaryPocketLocked: true,
+    // Array of spells (this will be added later)
+    spells: [],
+  },
+  // Modified values
+  properties: {},
+};
+```
+
 ## Example: Game state
+
+Here's an example of a small active game of three teams:
+
+``` js
+
+```
