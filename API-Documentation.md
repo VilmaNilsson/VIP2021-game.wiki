@@ -20,6 +20,7 @@ This document contains API documentation for the objects used by WebSocket Handl
   - [context.updateGameState(nextState [, id])](#)
   - [context.getState()](#)
   - [context.clearState()](#)
+  - [context.onNextGameTick(callback)](#) 
 - [Object: Dispatcher](#object-dispatcher-backend) [Backend]
   - [Event: 'player:connected'](#)
   - [Event: 'player:disconnected'](#)
@@ -154,6 +155,14 @@ Merges `nextState` with the game state of the; connected client or a game by `id
 Returns the complete server state.
 
 ### context.clearState()
+
+Clears the whole state into `{ players: {}, games: {} }` and then returns this object.
+
+### context.onNextGameTick(callback)
+
+* `callback` {Function} Callback to be called on the next game tick
+
+Adds a callback to the array of callbacks that will be called on the next game tick (salary), this array will be emptied on each tick.
 
 Clears the whole state into `{ players: {}, games: {} }` and then returns this object.
 
