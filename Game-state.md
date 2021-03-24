@@ -53,6 +53,65 @@ const Game = {
 
 ### Station
 
+A station has the following attributes:
+
+``` js
+const Station = {
+  // Name of the station
+  name: '',
+  // Default values
+  defaults: {
+    // Wether the station is locked or not
+    locked: false,
+    // Login time in seconds
+    loginTime: 5,
+    // Login multiplier (eg. 50% more login time would be 1.5)
+    loginMultiplier: 1,
+    // Salary multiplier (eg. 10% more salary would be 1.1)
+    salaryMultiplier: 1,
+  },
+  // Modified values of `defaults`
+  properties: {},
+  // These are the token racks for each team (see below)
+  racks: [],
+};
+```
+
+The `racks` attribute of a station will be based on the number of teams (each team has their own rack of tokens).
+
+Lets say we have a game of three teams, that would mean each station would have three racks of tokens.
+
+``` js
+const Station = {
+  // ...
+  racks: [
+    { tokens: [0, 1, 2, 0, 4, 6, 1, 7] },
+    { tokens: [1, 1, 5, 4, 3, 7, 1, 0] },
+    { tokens: [5, 4, 1, 2, 2, 2, 0, 0] },
+  ],
+};
+```
+
+These `tokens` arrays are the token slots and each slot contains an index of the token (which is stored within a game).
+
+``` js
+const Game = {
+  // ...
+  tokens: [
+    { name: 'A' },
+    { name: 'B' },
+    { name: 'C' },
+    { name: 'D' },
+    { name: 'E' },
+    { name: 'F' },
+    { name: 'G' },
+    { name: 'H' },
+  ],
+};
+```
+
+Do note that the tokens will most likely contain paths to icon files in the future.
+
 ### Team
 
 ### Player
