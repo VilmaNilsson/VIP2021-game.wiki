@@ -567,6 +567,8 @@ DEBUG.PubSub.send('game:start', { planDuration: 10, playDuration: 50 });
 
 When a game is started it will first broadcast a `game:phase` event containing `{ type, start }`, *type* is what phase we're in (1 = plan, 2 = play) and *start* is a timestamp of when it was started. After the planning phase is done it will broadcast the start of the play phase. For the duration of our play phase the server will broadcast the event `game:salary` for each tick (ie. salary), without any payload (for now).
 
+When the game is over the server will broadcast the final `game:phase` event (3 = game over).
+
 ### Spell example: Lock Station
 
 I've added the spell "Lock Station" which locks a station until the next salary. You can try this out by sending:
