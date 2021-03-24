@@ -253,37 +253,37 @@ const Game = {
       racks: [
          {
           slots: [
-            { token: 0 }, // The token value is an index (from the array of tokens, see blow)
+            { token: 0 },
             { token: 1 },
             { token: 2 },
             { token: 0 },
             { token: 4 },
             { token: 6 },
-            { token: -1 }, // -1 = means the slot is empty
+            { token: -1 },
             { token: 7 },
           ]
         },
         {
           slots: [
-            { token: 0 }, // The token value is an index (from the array of tokens, see blow)
+            { token: 0 },
             { token: 1 },
             { token: 2 },
             { token: 0 },
             { token: 4 },
             { token: 6 },
-            { token: -1 }, // -1 = means the slot is empty
+            { token: -1 },
             { token: 7 },
           ]
         },
         {
           slots: [
-            { token: 0 }, // The token value is an index (from the array of tokens, see blow)
+            { token: 0 },
             { token: 1 },
             { token: 2 },
             { token: 0 },
             { token: 4 },
             { token: 6 },
-            { token: -1 }, // -1 = means the slot is empty
+            { token: -1 },
             { token: 7 },
           ]
         },
@@ -308,37 +308,37 @@ const Game = {
       racks: [
          {
           slots: [
-            { token: 0 }, // The token value is an index (from the array of tokens, see blow)
+            { token: 0 },
             { token: 1 },
             { token: 2 },
             { token: 0 },
             { token: 4 },
             { token: 6 },
-            { token: -1 }, // -1 = means the slot is empty
+            { token: -1 },
             { token: 7 },
           ]
         },
         {
           slots: [
-            { token: 0 }, // The token value is an index (from the array of tokens, see blow)
+            { token: 0 },
             { token: 1 },
             { token: 2 },
             { token: 0 },
             { token: 4 },
             { token: 6 },
-            { token: -1 }, // -1 = means the slot is empty
+            { token: -1 },
             { token: 7 },
           ]
         },
         {
           slots: [
-            { token: 0 }, // The token value is an index (from the array of tokens, see blow)
+            { token: 0 },
             { token: 1 },
             { token: 2 },
             { token: 0 },
             { token: 4 },
             { token: 6 },
-            { token: -1 }, // -1 = means the slot is empty
+            { token: -1 },
             { token: 7 },
           ]
         },
@@ -362,37 +362,37 @@ const Game = {
       racks: [
          {
           slots: [
-            { token: 0 }, // The token value is an index (from the array of tokens, see blow)
+            { token: 0 },
             { token: 1 },
             { token: 2 },
             { token: 0 },
             { token: 4 },
             { token: 6 },
-            { token: -1 }, // -1 = means the slot is empty
+            { token: -1 },
             { token: 7 },
           ]
         },
         {
           slots: [
-            { token: 0 }, // The token value is an index (from the array of tokens, see blow)
+            { token: 0 },
             { token: 1 },
             { token: 2 },
             { token: 0 },
             { token: 4 },
             { token: 6 },
-            { token: -1 }, // -1 = means the slot is empty
+            { token: -1 },
             { token: 7 },
           ]
         },
         {
           slots: [
-            { token: 0 }, // The token value is an index (from the array of tokens, see blow)
+            { token: 0 },
             { token: 1 },
             { token: 2 },
             { token: 0 },
             { token: 4 },
             { token: 6 },
-            { token: -1 }, // -1 = means the slot is empty
+            { token: -1 },
             { token: 7 },
           ]
         },
