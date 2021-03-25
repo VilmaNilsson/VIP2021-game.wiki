@@ -176,8 +176,16 @@ const Player = {
     silenced: false,
     // The player might have longer login times
     loginTimeMultiplier: 1,
-    // What station (index) the player is logged into
-    inStation: -1,
+
+    // The user isn't logged into any station
+    inStation: null,
+    // However when they are it will look like this:
+    inStation: {
+      station: 1, // The station index
+      start: 12489755367, // Timestamp of when they started to log in
+      loginTime: 5, // The login time when they started to log in
+    },
+
     // Index of the current token in the pocket (-1 = none)
     pocket: -1,
     // If the temporary pocket is locked
@@ -461,7 +469,7 @@ const Game = {
         immune: false,
         silenced: false,
         loginTimeMultiplier: 1,
-        inStation: -1,
+        inStation: null,
         pocket: -1,
         pocketLocked: false,
         temporaryPocket: -1,
@@ -474,7 +482,11 @@ const Game = {
         silenced: false,
         loginTimeMultiplier: 1,
         // This player is inside the third station
-        inStation: 2,
+        inStation: {
+          station: 2,
+          start: 1275892344,
+          loginTime: 7, // They had 7 seconds login time
+        },
         // And has a "D" token in their pocket
         pocket: 3,
         pocketLocked: false,
@@ -491,7 +503,7 @@ const Game = {
         immune: false,
         silenced: false,
         loginTimeMultiplier: 1,
-        inStation: -1,
+        inStation: null,
         pocket: -1,
         pocketLocked: false,
         temporaryPocket: -1,
@@ -505,7 +517,11 @@ const Game = {
         silenced: false,
         loginTimeMultiplier: 1,
         // This player is inside the first station
-        inStation: 0,
+        inStation: {
+          station: 0,
+          start: 1238763455123, // When the logged in (timestamp)
+          loginTime: 5, // What login time they had when they logged in
+        },
         pocket: -1,
         pocketLocked: false,
         temporaryPocket: -1,
@@ -521,7 +537,7 @@ const Game = {
         immune: false,
         silenced: false,
         loginTimeMultiplier: 1,
-        inStation: -1,
+        inStation: null,
         pocket: -1,
         pocketLocked: false,
         temporaryPocket: -1,
@@ -533,8 +549,8 @@ const Game = {
         immune: false,
         silenced: false,
         loginTimeMultiplier: 1,
-        // This player is inside the second station
-        inStation: 1,
+        // Hasn't logged into any station yet
+        inStation: null,
         // This player has an "A" in the pocket
         pocket: 0,
         pocketLocked: false,
