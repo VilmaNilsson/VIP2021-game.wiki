@@ -2,24 +2,7 @@ This document contains guides for working with both the backend and frontend.
 
 ## Table of Contents
 
-- [A chatroom application]()
-  - [Creating a View]()
-  - [Creating reusable Components]()
-  - [Sending and receiving messages]()
-  - [Working with the server and client State]()
 - [Debugging](#debugging)
-
-## A chatroom application
-
-This guide is based on the example application found on the [A Chatroom Application](https://github.com/VilmaNilsson/VIP2021-game/tree/a-chatroom-application) branch.
-
-### Creating a View
-
-### Creating reusable Components
-
-### Sending and receiving messages
-
-### Working with the server and client State
 
 ## Debugging
 
