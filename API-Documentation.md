@@ -18,9 +18,9 @@ This document contains API documentation for the objects used by WebSocket Handl
   - [context.removeGame(id)](#contextremovegameid)
   - [context.getGameState([id])](#contextgetgamestateid)
   - [context.updateGameState(nextState [, id])](#contextupdategamestatenextstate--id)
-  - [context.getState()](#)
-  - [context.clearState()](#)
-  - [context.onNextGameTick(callback)](#) 
+  - [context.getState()](#contextgetstate)
+  - [context.clearState()](#contextclearstate)
+  - [context.onNextGameTick(callback)](#contextonnextgametickcallback) 
 - [Object: Dispatcher](#object-dispatcher-backend) [Backend]
   - [Event: 'player:connected'](#)
   - [Event: 'player:disconnected'](#)
