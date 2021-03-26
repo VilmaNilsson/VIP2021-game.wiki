@@ -36,16 +36,16 @@ This document contains API documentation for the objects used by WebSocket Handl
   - [PubSub.send(event [, payload])](#pubsubsendevent--payload)
   - [PubSub.ping()](#pubsubping)
 - [Object: Router](#object-router-frontend) [Frontend]
-  - [Router.on(path, handler)](#)
-  - [Router.navigate(path [, replace])](#)
-  - [Router.resolve([path])](#)
-  - [Router.setRoot(element)](#)
+  - [Router.on(path, handler)](#routeronpath-handler)
+  - [Router.navigate(path [, replace])](#routernavigatepath--replace)
+  - [Router.resolve([path])](#routerresolvepath)
+  - [Router.setRoot(element)](#routersetrootelement)
 - [Object: Context](#object-context-frontend) [Frontend]
-  - [context.getState()](#)
-  - [context.setState(nextState)](#)
-  - [context.setCache(key, value)](#)
-  - [context.getCache(key)](#)
-  - [context.send(event [, payload])](#)
+  - [context.getState()](#contextgetstate-1)
+  - [context.setState(nextState)](#contextsetstatenextstate)
+  - [context.setCache(key, value)](#contextsetcachekey-value)
+  - [context.getCache(key)](#contextgetcachekey)
+  - [context.send(event [, payload])](#contextsendevent--payload-1)
 
 ## Object: Context (backend)
 
