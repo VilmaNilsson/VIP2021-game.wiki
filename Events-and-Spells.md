@@ -1,0 +1,1 @@
+This document contains an overview of all *Events* and *Spells*.
