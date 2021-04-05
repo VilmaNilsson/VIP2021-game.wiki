@@ -22,7 +22,14 @@ This document contains an overview of all *Events* and *Spells*.
 - `player:login`
   - Broadcasts: `player:login`
   - Sends: `player:you`
-- 
-
+- `station:login`
+  - Sends: `station:login:wait`
+  - Sends: `station:login:done`
+- `team:join`
+  - Broadcasts: `team:joined`
+  - Sends: `team:yours`
+- `team:leave`
+  - Broadcasts: `team:left`
+  - Sends: `team:yours`
 
 ## Spells
