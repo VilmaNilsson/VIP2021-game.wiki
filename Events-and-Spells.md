@@ -49,4 +49,28 @@ This document contains an overview of all *Events* and *Spells*.
 - `spell:station:half-salary`
   - Broadcasts (game): `station:half-salary`
   - Broadcasts (game): `station:half-salary:faded`
-
+- `spell:player:immune:`
+  - Sends: `player:immunity`
+  - Sends: `player:immunity:faded`
+- `spell:player:slow`
+  - Sends (to): `player:slowed`
+  - Sends (to): `player:slowed:faded`
+- `spell:lock:player`
+  - Sends (to): `player:locked`
+  - Sends (to): `player:locked:faded`
+- `spell:lock:station`
+  - Broadcasts (game): `station:locked`
+  - Broadcasts (game): `station:locked:faded`
+- `spell:reset:all`
+  - Broadcasts (game): `reset:pocket`
+  - Broadcasts (game): `reset:stations`
+  - Broadcasts (game): `game:salary`
+- `spell:rack:swap`
+  - Broadcasts (game): `rack:swap`
+- `spell:player:temporary-pocket`
+  - Sends: `player:temporary-pocket`
+  - Sends: `player:temporary-pocket:faded`
+- `spell:station:unlock`
+  - Broadcasts (game): `station:unlocked`
+- `spell:player:unlock`
+  - Sends (to): `player:unlocked`
