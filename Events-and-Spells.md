@@ -11,8 +11,9 @@ This document contains an overview of all *Events* and *Spells*.
 - `game:create`
   - Sends: `game:created`
 - `game:start`
-  - Broadcasts: `game:phase`
-  - Broadcasts: `game:salary`
+  - Broadcasts (game): `game:phase`
+  - Broadcasts (game): `game:score`
+  - Broadcasts (game): `game:salary`
 - `game:leave`
   - Broadcasts (game): `player:left`
 - `game:join`
