@@ -33,3 +33,20 @@ This document contains an overview of all *Events* and *Spells*.
   - Sends: `team:yours`
 
 ## Spells
+
+- `spell:activate:temporary-pocket`
+  - Sends: `player:activated:temporary-pocket`
+  - Sends: `player:locked:temporary-pocket`
+- `spell:stations:double-salary`
+  - Broadcasts (game): `stations:double-salary`
+  - Broadcasts (game): `stations:double-salary:faded`
+- `spell:station:double-salary`
+  - Broadcasts (game): `station:double-salary`
+  - Broadcasts (game): `station:double-salary:faded`
+- `spell:stations:half-salary`
+  - Broadcasts (game): `stations:half-salary`
+  - Broadcasts (game): `stations:half-salary:faded`
+- `spell:station:half-salary`
+  - Broadcasts (game): `station:half-salary`
+  - Broadcasts (game): `station:half-salary:faded`
+
