@@ -75,3 +75,5 @@ This document contains an overview of all *Events* and *Spells*.
   - Broadcasts (game): `station:unlocked`
 - `spell:player:unlock`
   - Sends (to): `player:unlocked`
+- `spell:player:get-token`
+  - Sends: `player:pocket`
