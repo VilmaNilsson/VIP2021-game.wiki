@@ -50,7 +50,7 @@ This document contains an overview of all *Events* and *Spells*.
 - `spell:station:half-salary`
   - Broadcasts (game): `station:half-salary`
   - Broadcasts (game): `station:half-salary:faded`
-- `spell:player:immune:`
+- `spell:player:immune`
   - Sends: `player:immunity`
   - Sends: `player:immunity:faded`
 - `spell:player:slow`
