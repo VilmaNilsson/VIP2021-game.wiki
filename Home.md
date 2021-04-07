@@ -5,9 +5,10 @@ We recommend that you start by reading through the overviews of working with the
 ## Wiki
 
 - [API Documentation][api]
+- [Creating spells][spells]
 - [Guides][guides]
 - [Game state][game]
-- [Spells][spells]
+- [Events and spells][events]
 - [Working with: Backend][backend]
 - [Working with: Frontend][frontend]
 
@@ -18,3 +19,4 @@ We recommend that you start by reading through the overviews of working with the
 [spells]: https://github.com/VilmaNilsson/VIP2021-game/wiki/Spells
 [api]: https://github.com/VilmaNilsson/VIP2021-game/wiki/API-Documentation
 [start]: https://github.com/VilmaNilsson/VIP2021-game/blob/main/README.md#getting-started
+[events]: https://github.com/VilmaNilsson/VIP2021-game/wiki/Events-and-Spells
