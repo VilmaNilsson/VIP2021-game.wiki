@@ -6,9 +6,9 @@ We recommend that you start by reading through the overviews of working with the
 
 - [API Documentation][api]
 - [Creating spells][spells]
+- [Events and spells][events]
 - [Guides][guides]
 - [Game state][game]
-- [Events and spells][events]
 - [Working with: Backend][backend]
 - [Working with: Frontend][frontend]
 
