@@ -5,9 +5,9 @@ This document contains an overview of the state of an active game.
 - [Entities](#entities)
   - [Game](#game)
   - [Station](#station)
+  - [Tokens](#tokens)
   - [Team](#team)
   - [Player](#player)
-  - [Example: Game state](#example-game-state)
 - [Game life cycle](#game-life-cycle)
 
 ## Entities
@@ -26,12 +26,8 @@ const Game = {
   id: '',
   // Name of the game
   name: '',
-  // Whenever a game starts we'll start a running interval,
-  // this interval will then, for each tick, broadcast salaries
-  intervalId: 0,
-  // Spells (and others) can queue callbacks that will be invoked
-  // on the next salary 'tick'
-  callbacks: [],
+  // Queued spells are stored inside of an array so all can be canceled when the game ends
+  timeouts: [],
   // Default values
   defaults: {
     // Plan phase duration (seconds)
@@ -46,6 +42,8 @@ const Game = {
       type: 0,
       // Timestamp of when the phase started
       start: 0,
+      // Duration of the phase in seconds
+      duration: 0,
     }
   },
   // These will be the same as `defaults`, but might be modified later
@@ -74,7 +72,7 @@ const Station = {
     // Wether the station is locked or not
     locked: false,
     // Login time in seconds
-    loginTime: 5,
+    loginTime: 7,
     // Login multiplier (eg. 50% more login time would be 1.5)
     loginMultiplier: 1,
     // Salary multiplier (eg. 10% more salary would be 1.1)
@@ -86,6 +84,8 @@ const Station = {
   racks: [],
 };
 ```
+
+## Tokens
 
 The `racks` attribute of a station will be based on the number of teams (each team has their own rack of tokens).
 
@@ -148,6 +148,10 @@ const Team = {
     score: 0,
     // Wether the whole team is locked or not
     locked: false,
+    // If the player is immune to spells
+    immune: false,
+    // If the player is unable to cast spells
+    silenced: false,
     // The team could have longer login times
     loginMultiplier: 1,
     // The team could get more or less salary
@@ -194,374 +198,12 @@ const Player = {
     temporaryPocket: -1,
     // If the temporary pocket is locked
     temporaryPocketLocked: true,
-    // Array of spells (this will be added later)
+    // Array of selected spells (this controls what spells the
+    // player can actually play)
     spells: [],
   },
   // Modified values
   properties: {},
-};
-```
-
-### Example: Game state
-
-Here's an example of a small active game of three teams:
-
-``` js
-const Game = {
-  id: 'r84i-kg94-d7g6',
-  name: 'The Game',
-  intervalId: 147,
-  callbacks: [],
-  defaults: {
-    planPhaseDuration: 30,
-    playPhaseDuration: 60 * 5,
-    nrOfSalaries: 10,
-    phase: {
-      type: 0,
-      start: 0,
-    }
-  },
-  properties: {
-    planPhaseDuration: 30,
-    playPhaseDuration: 300, // 300 seconds = 5 minutes
-    nrOfSalaries: 10,
-    phase: {
-      type: 2,
-      start: 127594719239,
-    }
-  },
-  // Available tokens
-  tokens: [
-    { name: 'A' },
-    { name: 'B' },
-    { name: 'C' },
-    { name: 'D' },
-    { name: 'E' },
-    { name: 'F' },
-    { name: 'G' },
-    { name: 'H' },
-  ],
-  // Stations 
-  stations: [
-    {
-      name: 'Station 1',
-      defaults: {
-        locked: false,
-        loginTime: 5,
-        loginMultiplier: 1,
-        salaryMultiplier: 1,
-      },
-      properties: {
-        // This station happens to be locked
-        locked: true,
-        loginTime: 5,
-        loginMultiplier: 1,
-        salaryMultiplier: 1,
-      },
-      // NOTE: These are in the same order as the teams
-      racks: [
-         {
-          slots: [
-            { token: 0 },
-            { token: 1 },
-            { token: 2 },
-            { token: 0 },
-            { token: 4 },
-            { token: 6 },
-            { token: -1 },
-            { token: 7 },
-          ]
-        },
-        {
-          slots: [
-            { token: 0 },
-            { token: 1 },
-            { token: 2 },
-            { token: 0 },
-            { token: 4 },
-            { token: 6 },
-            { token: -1 },
-            { token: 7 },
-          ]
-        },
-        {
-          slots: [
-            { token: 0 },
-            { token: 1 },
-            { token: 2 },
-            { token: 0 },
-            { token: 4 },
-            { token: 6 },
-            { token: -1 },
-            { token: 7 },
-          ]
-        },
-      ],
-    },
-    {
-      name: 'Station 2',
-      defaults: {
-        locked: false,
-        loginTime: 5,
-        loginMultiplier: 1,
-        salaryMultiplier: 1,
-      },
-      properties: {
-        locked: false,
-        loginTime: 5,
-        loginMultiplier: 1,
-        // Every team gets 50% more salary from this station
-        salaryMultiplier: 1.5,
-      },
-      // NOTE: These are in the same order as the teams
-      racks: [
-         {
-          slots: [
-            { token: 0 },
-            { token: 1 },
-            { token: 2 },
-            { token: 0 },
-            { token: 4 },
-            { token: 6 },
-            { token: -1 },
-            { token: 7 },
-          ]
-        },
-        {
-          slots: [
-            { token: 0 },
-            { token: 1 },
-            { token: 2 },
-            { token: 0 },
-            { token: 4 },
-            { token: 6 },
-            { token: -1 },
-            { token: 7 },
-          ]
-        },
-        {
-          slots: [
-            { token: 0 },
-            { token: 1 },
-            { token: 2 },
-            { token: 0 },
-            { token: 4 },
-            { token: 6 },
-            { token: -1 },
-            { token: 7 },
-          ]
-        },
-      ],
-    },
-    {
-      name: 'Station 3',
-      defaults: {
-        locked: false,
-        loginTime: 5,
-        loginMultiplier: 1,
-        salaryMultiplier: 1,
-      },
-      properties: {
-        locked: false,
-        loginTime: 5,
-        loginMultiplier: 1,
-        salaryMultiplier: 1,
-      },
-      // NOTE: These are in the same order as the teams
-      racks: [
-         {
-          slots: [
-            { token: 0 },
-            { token: 1 },
-            { token: 2 },
-            { token: 0 },
-            { token: 4 },
-            { token: 6 },
-            { token: -1 },
-            { token: 7 },
-          ]
-        },
-        {
-          slots: [
-            { token: 0 },
-            { token: 1 },
-            { token: 2 },
-            { token: 0 },
-            { token: 4 },
-            { token: 6 },
-            { token: -1 },
-            { token: 7 },
-          ]
-        },
-        {
-          slots: [
-            { token: 0 },
-            { token: 1 },
-            { token: 2 },
-            { token: 0 },
-            { token: 4 },
-            { token: 6 },
-            { token: -1 },
-            { token: 7 },
-          ]
-        },
-      ],
-    },
-  ],
-  // Teams
-  teams: [
-    {
-      name: 'Team 1',
-      crew: 2,
-      defaults: {
-        score: 0,
-        locked: false,
-        loginMultiplier: 1,
-        salaryMultiplier: 1,
-      },
-      properties: {
-        score: 25,
-        locked: false,
-        loginMultiplier: 1,
-        salaryMultiplier: 1,
-      },
-    },
-    {
-      name: 'Team 2',
-      crew: 4,
-      defaults: {
-        score: 0,
-        locked: false,
-        loginMultiplier: 1,
-        salaryMultiplier: 1,
-      },
-      properties: {
-        score: 19,
-        locked: false,
-        loginMultiplier: 1,
-        salaryMultiplier: 1,
-      },
-    },
-    {
-      name: 'Team 3',
-      crew: 0,
-      defaults: {
-        score: 0,
-        locked: false,
-        loginMultiplier: 1,
-        salaryMultiplier: 1,
-      },
-      properties: {
-        score: 10,
-        locked: false,
-        loginMultiplier: 1,
-        salaryMultiplier: 1,
-      },
-    },
-  ],
-  // Players will be an object of { 'player-id': { playerObject } }
-  players: {
-    'd9ei-kf7d-1d6e': {
-      // This player is in Team 1
-      team: 0,
-      defaults: {
-        locked: false,
-        immune: false,
-        silenced: false,
-        loginTimeMultiplier: 1,
-        inStation: null,
-        pocket: -1,
-        pocketLocked: false,
-        temporaryPocket: -1,
-        temporaryPocketLocked: true,
-        spells: [],
-      },
-      properties: {
-        locked: false,
-        immune: false,
-        silenced: false,
-        loginTimeMultiplier: 1,
-        // This player is inside the third station
-        inStation: {
-          station: 2,
-          start: 1275892344,
-          loginTime: 7, // They had 7 seconds login time
-        },
-        // And has a "D" token in their pocket
-        pocket: 3,
-        pocketLocked: false,
-        temporaryPocket: -1,
-        temporaryPocketLocked: true,
-        spells: [],
-      },
-    },
-    '7fjk-4dd7-v4s5': {
-      // This player is in Team 2
-      team: 1,
-      defaults: {
-        locked: false,
-        immune: false,
-        silenced: false,
-        loginTimeMultiplier: 1,
-        inStation: null,
-        pocket: -1,
-        pocketLocked: false,
-        temporaryPocket: -1,
-        temporaryPocketLocked: true,
-        spells: [],
-      },
-      properties: {
-        // This player is currently locked (could be an Annoy spell)
-        locked: true,
-        immune: false,
-        silenced: false,
-        loginTimeMultiplier: 1,
-        // This player is inside the first station
-        inStation: {
-          station: 0,
-          start: 1238763455123, // When the logged in (timestamp)
-          loginTime: 5, // What login time they had when they logged in
-        },
-        pocket: -1,
-        pocketLocked: false,
-        temporaryPocket: -1,
-        temporaryPocketLocked: true,
-        spells: [],
-      },
-    },
-    'k77d-5dt4-q4we': {
-      // This player is in Team 3
-      team: 2,
-      defaults: {
-        locked: false,
-        immune: false,
-        silenced: false,
-        loginTimeMultiplier: 1,
-        inStation: null,
-        pocket: -1,
-        pocketLocked: false,
-        temporaryPocket: -1,
-        temporaryPocketLocked: true,
-        spells: [],
-      },
-      properties: {
-        locked: false,
-        immune: false,
-        silenced: false,
-        loginTimeMultiplier: 1,
-        // Hasn't logged into any station yet
-        inStation: null,
-        // This player has an "A" in the pocket
-        pocket: 0,
-        pocketLocked: false,
-        // This player has an "A" in their temporary pocket
-        temporaryPocket: 0,
-        // Which they've unlocked
-        temporaryPocketLocked: false,
-        spells: [],
-      },
-    },
-  },
 };
 ```
 
