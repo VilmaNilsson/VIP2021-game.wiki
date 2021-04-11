@@ -229,4 +229,8 @@ This creates the game **but** it does **not** start the game. Starting the game 
 DEBUG.PubSub.send('game:start', {});
 ```
 
-When a game is started it will first broadcast a `game:phase` event containing `{ type, start, duration }`, *type* is what phase we're in (1 = plan, 2 = play) and *start* is a timestamp of when it was started and *duration* is the duration in seconds. After the planning phase is done it will broadcast the start of the play phase. When the game is over the server will broadcast the final `game:phase` event (3 = game over).
+When a game is started it will first broadcast a `game:phase` event containing `{ type, start, duration }`, *type* is what phase we're in (1 = plan, 2 = play) and *start* is a timestamp of when it was started and *duration* is the duration in seconds. 
+
+The plan phase (1) will also contain `spells`, which is an array of selectable spells for each player.
+
+After the planning phase is done it will broadcast the start of the play phase. When the game is over the server will broadcast the final `game:phase` event (3 = game over).
