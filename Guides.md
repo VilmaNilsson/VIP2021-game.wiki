@@ -63,7 +63,7 @@ DEBUG.PubSub.send('player:spell:deselect', { event: 'spell:station:lock' });
 DEBUG.PubSub.send('station:login', { station: 0 });
 
 // Or play a spell
-DEBUG.PubSub('play:spell', { event: 'spell:station:lock', station: 0 });
+DEBUG.PubSub.send('play:spell', { event: 'spell:station:lock', station: 0 });
 
 // Swapping tokens:
 // ================
