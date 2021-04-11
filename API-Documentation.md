@@ -20,7 +20,8 @@ This document contains API documentation for the objects used by WebSocket Handl
   - [context.updateGameState(nextState [, id])](#contextupdategamestatenextstate--id)
   - [context.getState()](#contextgetstate)
   - [context.clearState()](#contextclearstate)
-  - [context.onNextGameTick(callback)](#contextonnextgametickcallback) 
+  - [context.setTimeout(callback, ms)](#contextsettimeoutcallback-ms)
+  - [context.clearTimeouts()](#contextcleartimeouts)
 - [Object: Dispatcher](#object-dispatcher-backend) [Backend]
   - [Event: 'player:connected'](#event-playerconnected)
   - [Event: 'player:disconnected'](#event-playerdisconnected)
@@ -158,13 +159,16 @@ Returns the complete server state.
 
 Clears the whole state into `{ players: {}, games: {} }` and then returns this object.
 
-### context.onNextGameTick(callback)
+### context.setTimeout(callback, ms)
 
-* `callback` {Function} Callback to be called on the next game tick
+* `callback` {Function} Callback to be called after `ms` milliseconds
+* `ms` {Number} The callback delay in milliseconds
 
-Adds a callback to the array of callbacks that will be called on the next game tick (salary), this array will be emptied on each tick.
+Simple wrapper for `window.setTimeout` that stores all timeouts inside of a game so we can clear them.
 
-Clears the whole state into `{ players: {}, games: {} }` and then returns this object.
+### context.clearTimeouts()
+
+Clear all (`clearTimeout`) stored timeouts of a game.
 
 ## Object: Dispatcher (backend)
 
