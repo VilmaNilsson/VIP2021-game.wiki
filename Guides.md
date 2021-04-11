@@ -35,27 +35,48 @@ DEBUG.Context.getState();
 DEBUG.PubSub.send('player:login', { username: 'Jane01' });
 
 // Create a new game
-DEBUG.PubSub.send('game:create', { name: 'My Game', nrOfTeams: 4, nrOfStations: 6 });
+DEBUG.PubSub.send('game:create', {
+  name: 'My Game',
+  nrOfTeams: 4,
+  nrOfStations: 6,
+  planDuration: 30,
+  playDuration: 5 * 60,
+});
+
+// Join a game you didn't create
+DEBUG.PubSub.send('game:join', { name: 'My Game' });
 
 // Remember teams is an array (0 is the first team)
 DEBUG.PubSub.send('team:join', { team: 0 });
 
-// Join someone else's game
-DEBUG.PubSub.send('game:join', { name: 'My Game' });
+// Start a new game (can only do this if you created it)
+DEBUG.PubSub.send('game:start', {});
 
-// Start a new game (can only do this if you created it),
-// you are also able to set the phase durations here
-DEBUG.PubSub.send('game:start', { planDuration: 10, playDuration: 120 });
+// The plan phase will first be broadcasted, during this phase you can select spells
+DEBUG.PubSub.send('player:spell:select', { event: 'spell:station:lock' });
 
+// Or deselect already selected spells
+DEBUG.PubSub.send('player:spell:deselect', { event: 'spell:station:lock' });
+
+// When the game is actually started you can do stuff like logging into a station
 // Remember stations is an array (0 is the first station)
 DEBUG.PubSub.send('station:login', { station: 0 });
 
+// Or play a spell
+DEBUG.PubSub('play:spell', { event: 'spell:station:lock', station: 0 });
+
+// Swapping tokens:
+// ================
 // We have the keys `from` and `to` which we'll use to decide from where
 // and to where a token should be placed, eg. from slot 2 to my pocket.
 // Both `from` and `to` can have the same values:
 //  1. 'pocket' (the players regular pocket)
 //  2. 'temporary-pocket' (the temporary pocket, if its been activated)
-//  3. A number (1, 2, 3, ...), this is equal to one of the slots in the
-//     station that the user is logged in to
+//  3. A number: 0, 1, 2, ..., this is the index of the slot in the rack of your team
+
+// From slot 2 (index based) to my pocket
 DEBUG.PubSub.send('token:swap', { from: 1, to: 'pocket' });
+
+// From my pocket to slot 4
+DEBUG.PubSub.send('token:swap', { from: 'pocket', to: 3' });
 ```
