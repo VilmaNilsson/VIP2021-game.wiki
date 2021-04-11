@@ -214,23 +214,19 @@ Creating a new game (for now) is done by sending the `game:create` event, couple
 In the browser console you would do it by:
 
 ``` js
-DEBUG.PubSub.send('game:create', { name: 'My game', nrOfTeams: 2, nrOfStations: 4 });
+DEBUG.PubSub.send('game:create', {
+  name: 'My game',
+  nrOfTeams: 2,
+  nrOfStations: 4,
+  planDuration: 30, // Seconds
+  playDuration: 60, // Seconds
+});
 ```
 
-This creates the game **but** it does **not** start the game. Starting the game is done by sending the event `game:start`. I've added (for testing purposes) two keys to the payload `{ planDuration, playDuration }` which are the duration of our phases *in seconds*. If these are not sent we'll use our default values for these (30 seconds and 5 minutes respectively).
+This creates the game **but** it does **not** start the game. Starting the game is done by sending the event `game:start`.
 
 ``` js
-DEBUG.PubSub.send('game:start', { planDuration: 10, playDuration: 50 });
+DEBUG.PubSub.send('game:start', {});
 ```
 
-When a game is started it will first broadcast a `game:phase` event containing `{ type, start }`, *type* is what phase we're in (1 = plan, 2 = play) and *start* is a timestamp of when it was started. After the planning phase is done it will broadcast the start of the play phase. For the duration of our play phase the server will broadcast the event `game:salary` for each tick (ie. salary), without any payload (for now).
-
-When the game is over the server will broadcast the final `game:phase` event (3 = game over).
-
-### Spell example: Lock Station
-
-I've added the spell "Lock Station" which locks a station until the next salary. You can try this out by sending:
-
-``` js
-DEBUG.PubSub.send('spell:lock:station', { station: 0 }); // 0 is the station index
-```
+When a game is started it will first broadcast a `game:phase` event containing `{ type, start, duration }`, *type* is what phase we're in (1 = plan, 2 = play) and *start* is a timestamp of when it was started and *duration* is the duration in seconds. After the planning phase is done it will broadcast the start of the play phase. When the game is over the server will broadcast the final `game:phase` event (3 = game over).
