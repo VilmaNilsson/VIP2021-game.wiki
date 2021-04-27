@@ -34,8 +34,6 @@ const Game = {
     planPhaseDuration: 30,
     // Play phase duration (seconds)
     playPhaseDuration: 60 * 5,
-    // Number of salaries (which is the same as number of 'ticks' for our interval)
-    nrOfSalaries: 10,
     // The current active phase
     phase: {
       // 0 = game lobby, 1 = plan, 2 = play, 3 = game over
@@ -72,11 +70,11 @@ const Station = {
     // Wether the station is locked or not
     locked: false,
     // Login time in seconds
-    loginTime: 7,
+    loginTime: 5,
     // Login multiplier (eg. 50% more login time would be 1.5)
     loginMultiplier: 1,
-    // Salary multiplier (eg. 10% more salary would be 1.1)
-    salaryMultiplier: 1,
+    // Points multiplier (eg. 10% more points would be 1.1)
+    pointsMultiplier: 1,
   },
   // Modified values of `defaults`
   properties: {},
@@ -154,8 +152,8 @@ const Team = {
     silenced: false,
     // The team could have longer login times
     loginMultiplier: 1,
-    // The team could get more or less salary
-    salaryMultiplier: 1,
+    // The team could get more or less points
+    pointsMultiplier: 1,
   },
   // Modified values
   properties: {},
@@ -187,20 +185,16 @@ const Player = {
     inStation: {
       station: 1, // The station index
       start: 12489755367, // Timestamp of when they started to log in
-      loginTime: 5, // The login time when they started to log in
+      duration: 5, // The login time when they started to log in
     },
 
-    // Index of the current token in the pocket (-1 = none)
-    pocket: -1,
-    // If the temporary pocket is locked
-    pocketLocked: false,
-    // Index of the current token in the temporary pocket (-1 = none)
-    temporaryPocket: -1,
-    // If the temporary pocket is locked
-    temporaryPocketLocked: true,
-    // Array of selected spells (this controls what spells the
+    // Index of the current token in the cargo (-1 = none)
+    cargo: { token: -1, locked: false },
+    // Index of the current token in the secret cargo (-1 = none)
+    secretCargo: { token: -1, locked: true },
+    // Array of selected actions (this controls what actions the
     // player can actually play)
-    spells: [],
+    actions: [],
   },
   // Modified values
   properties: {},
