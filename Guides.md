@@ -52,31 +52,31 @@ DEBUG.PubSub.send('team:join', { team: 0 });
 // Start a new game (can only do this if you created it)
 DEBUG.PubSub.send('game:start', {});
 
-// The plan phase will first be broadcasted, during this phase you can select spells
-DEBUG.PubSub.send('player:spell:select', { event: 'spell:station:lock' });
+// The plan phase will first be broadcasted, during this phase you can select actions
+DEBUG.PubSub.send('player:action:select', { event: 'action:station:lock' });
 
-// Or deselect already selected spells
-DEBUG.PubSub.send('player:spell:deselect', { event: 'spell:station:lock' });
+// Or deselect already selected actions
+DEBUG.PubSub.send('player:action:deselect', { event: 'action:station:lock' });
 
 // When the game is actually started you can do stuff like logging into a station
 // Remember stations is an array (0 is the first station)
 DEBUG.PubSub.send('station:login', { station: 0 });
 
-// Or play a spell
-DEBUG.PubSub.send('play:spell', { event: 'spell:station:lock', station: 0 });
+// Or play an action (index = incase the player has multiple actions of the same one)
+DEBUG.PubSub.send('play:action', { event: 'action:station:lock', station: 0, index: 1 });
 
 // Swapping tokens:
 // ================
 // We have the keys `from` and `to` which we'll use to decide from where
-// and to where a token should be placed, eg. from slot 2 to my pocket.
+// and to where a token should be placed, eg. from slot 2 to my cargo.
 // Both `from` and `to` can have the same values:
-//  1. 'pocket' (the players regular pocket)
-//  2. 'temporary-pocket' (the temporary pocket, if its been activated)
+//  1. 'cargo' (the players regular cargo)
+//  2. 'secret-cargo' (the secret cargo, if its been activated)
 //  3. A number: 0, 1, 2, ..., this is the index of the slot in the rack of your team
 
 // From slot 2 (index based) to my pocket
-DEBUG.PubSub.send('token:swap', { from: 1, to: 'pocket' });
+DEBUG.PubSub.send('token:swap', { from: 1, to: 'cargo' });
 
 // From my pocket to slot 4
-DEBUG.PubSub.send('token:swap', { from: 'pocket', to: 3' });
+DEBUG.PubSub.send('token:swap', { from: 'secret-cargo', to: 3' });
 ```
