@@ -1,10 +1,10 @@
-This document contains a short introduction to how Spells are created.
+This document contains a short introduction to how Actions are created.
 
-## Spells
+## Actions
 
-Spells are the same as our regular *Event Handlers* but instead operate on an active Game (which could be setting a station to being locked or giving a team less salary). Spells are placed inside of the `spells/` folder (instead of *events*). Spells can either be permanent or last for *X* seconds. Temporary spells need to invoke `context.setTimeout` (works the same as the regular `setTimeout`) and pass a callback that will reset what the spell did at first.
+Actions are the same as our regular *Event Handlers* but instead operate on an active Game (which could be setting a station to being locked or giving a team less points). Actions are placed inside of the `actions/` folder (instead of *events*). Actions can either be permanent or last for *X* seconds. Temporary actions need to invoke `context.setTimeout` (works the same as the regular `setTimeout`) and pass a callback that will reset what the action did at first.
 
-Here's an example of the "lock station" spell which would last for 30 seconds:
+Here's an example of the "lock station" action which would last for 30 seconds:
 
 ``` js
 // Inside of actions/station-lock.js
