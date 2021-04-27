@@ -7,10 +7,17 @@ Spells are the same as our regular *Event Handlers* but instead operate on an ac
 Here's an example of the "lock station" spell which would last for 30 seconds:
 
 ``` js
-// Inside of spells/station.js
-function lockStationSpell(context, payload) {
+// Inside of actions/station-lock.js
+function stationLockAction(context, payload) {
   // First we'll get the game state
   const game = context.getGameState();
+
+  // Don't forget to do some error checking, for now we can fail with errorCodes 0, 1, 2, etc.
+  if (!game) {
+    context.send('action:station:lock:fail', { errorCode: 0 });
+    return false;
+  }
+
   // In this spell we'll receive the station index (the one to be locked)
   const stationIndex = payload.station;
   // We'll extract the station
@@ -22,7 +29,7 @@ function lockStationSpell(context, payload) {
   // Save our changes
   context.updateGameState(game);
   // And broadcast it to all players
-  context.broadcastToGame('station:locked', { station: stationIndex });
+  context.broadcastToGame('action:station:locked', { station: stationIndex });
 
   // Now: we want to make this spell only last 30 seconds, which means
   // in 30 seconds we want to reset whatever we just did
@@ -34,11 +41,14 @@ function lockStationSpell(context, payload) {
     station.properties.locked = false;
     game.stations[stationIndex] = station;
     context.updateGameState(game);
-    context.broadcastToGame('station:unlocked', { station: stationIndex });
+    context.broadcastToGame('action:station:unlocked', { station: stationIndex });
   }, 30 * 1000); // Times are in milliseconds
+
+  // NOTE: this is crucial, this determines wether the use of the action worked or not
+  return true;
 }
 
 module.exports = {
-  'spell:lock:station': lockStationSpell,
+  'action:station:lock': stationLockAction,
 };
 ```
