@@ -21,7 +21,8 @@ This document contains API documentation for the objects used by WebSocket Handl
   - [context.getState()](#contextgetstate)
   - [context.clearState()](#contextclearstate)
   - [context.setTimeout(callback, ms)](#contextsettimeoutcallback-ms)
-  - [context.clearTimeouts()](#contextcleartimeouts)
+  - [context.clearTimeout(id)](#contextcleartimeoutid)
+  - [context.clearTimeouts([id])](#contextcleartimeoutsid)
 - [Object: Dispatcher](#object-dispatcher-backend) [Backend]
   - [Event: 'player:connected'](#event-playerconnected)
   - [Event: 'player:disconnected'](#event-playerdisconnected)
@@ -164,11 +165,19 @@ Clears the whole state into `{ players: {}, games: {} }` and then returns this o
 * `callback` {Function} Callback to be called after `ms` milliseconds
 * `ms` {Number} The callback delay in milliseconds
 
+Simple wrapper for `window.setTimeout` that stores all timeouts inside of a game so we can clear them. Returns a generated UUID for the timeout.
+
+### context.clearTimeout(id)
+
+* `id` {Number} The ID of the timeout
+
 Simple wrapper for `window.setTimeout` that stores all timeouts inside of a game so we can clear them.
 
-### context.clearTimeouts()
+### context.clearTimeouts([id])
 
-Clear all (`clearTimeout`) stored timeouts of a game.
+* `id` {Number} The game ID. Default: `null`
+
+Clear all (`clearTimeout`) stored timeouts of a game. If no ID is provided it will check if the connected client is within a game.
 
 ## Object: Dispatcher (backend)
 
