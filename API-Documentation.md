@@ -48,6 +48,8 @@ This document contains API documentation for the objects used by WebSocket Handl
   - [context.setCache(key, value)](#contextsetcachekey-value)
   - [context.getCache(key)](#contextgetcachekey)
   - [context.send(event [, payload])](#contextsendevent--payload-1)
+  - [context.setTimeout(callback, ms)](#contextsettimeoutcallback-ms-1)
+  - [context.setInterval(callback, ms)](#contextsetintervalcallback-ms)
 
 ## Object: Context (backend)
 
@@ -304,3 +306,17 @@ Wrapper function for `window.localStorage.getItem`.
 ### context.send(event [, payload])
 
 See `PubSub.send`.
+
+### context.setTimeout(callback, ms)
+
+* `callback` {Function} Callback to be called after `ms` milliseconds
+* `ms` {Number} The callback delay in milliseconds
+
+Queues a timer and returns the ID. Timers will be automatically cleared upon view changes and when a game ends.
+
+### context.setInterval(callback, ms)
+
+* `callback` {Function} Callback to be called after `ms` milliseconds as an interval
+* `ms` {Number} The callback delay in milliseconds
+
+Queues a timer and returns the ID. Timers will be automatically cleared upon view changes and when a game ends.
